@@ -4,6 +4,10 @@ Develop Arma Reforger mods on a Linux host using the original Windows Enfusion W
 
 **Status: 0.2.0-dev, experimental Linux implementation.** Local synthetic process/protocol tests pass. Original Workbench compilation, real PAK creation, editor usability, an external AI-client connection and phone-to-cloud acceptance have not been verified. No cloud host has been provisioned and no Steam login has been performed by this project task.
 
+## Project language
+
+English is the sole language for project documentation, communication, status reports, user-facing text and saved deliverables. Use English for code comments, new descriptive identifiers, filenames, commit messages and pull request content. Preserve existing technical identifiers, proper names, version numbers and source URLs. See [AGENTS.md](AGENTS.md) for the corresponding contributor instruction.
+
 ## What is implemented
 
 | Component | Available behavior | Evidence so far |
