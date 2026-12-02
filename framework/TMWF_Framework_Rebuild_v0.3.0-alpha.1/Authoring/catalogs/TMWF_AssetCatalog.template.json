@@ -1,0 +1,61 @@
+{
+  "catalogVersion": 1,
+  "id": "vanilla_template",
+  "provider": "Arma Reforger",
+  "targetGameVersion": "1.9.0.42",
+  "notes": "Resource names are intentionally blank until captured and verified in Workbench. Never invent resource GUIDs.",
+  "assets": [
+    {
+      "id": "objective.radio_station",
+      "kind": "objective_prop",
+      "resourceName": "",
+      "enabled": false,
+      "tags": [
+        "radio",
+        "destroy"
+      ]
+    },
+    {
+      "id": "objective.prisoner",
+      "kind": "character",
+      "resourceName": "",
+      "enabled": false,
+      "tags": [
+        "prisoner",
+        "rescue"
+      ]
+    },
+    {
+      "id": "objective.convoy",
+      "kind": "vehicle_group",
+      "resourceName": "",
+      "enabled": false,
+      "tags": [
+        "convoy",
+        "escort"
+      ]
+    },
+    {
+      "id": "ai_group.us.rifle",
+      "kind": "ai_group",
+      "resourceName": "",
+      "enabled": false,
+      "tags": [
+        "US",
+        "rifle",
+        "group"
+      ]
+    },
+    {
+      "id": "ai_group.ussr.rifle",
+      "kind": "ai_group",
+      "resourceName": "",
+      "enabled": false,
+      "tags": [
+        "USSR",
+        "rifle",
+        "group"
+      ]
+    }
+  ]
+}

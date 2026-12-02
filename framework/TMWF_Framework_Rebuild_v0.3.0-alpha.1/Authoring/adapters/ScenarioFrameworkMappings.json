@@ -1,0 +1,11 @@
+{
+  "mappingVersion": 1,
+  "targetGameVersion": "1.9.0.42",
+  "purpose": "Documented Scenario Framework class intents used by the TMWF translator. This file intentionally contains no prefab ResourceNames.",
+  "classes": {
+    "taskLayer": "SCR_ScenarioFrameworkLayerTask",
+    "taskSlot": "SCR_ScenarioFrameworkSlotTask",
+    "spawnAction": "SCR_ScenarioFrameworkActionSpawnObjects"
+  },
+  "engineGate": "Actual host-world hierarchy, component creation and generated sub-scene behavior must be validated in Arma Reforger Workbench."
+}

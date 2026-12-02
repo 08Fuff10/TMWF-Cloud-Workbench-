@@ -1,0 +1,22 @@
+TMWF_PLAN|1
+SCENARIO|rescue_mission|Rescue Mission|everon|rescue|hard|1337
+MAP|everon
+RULE|RESPAWN_MODE|disabled
+RULE|RESPAWN_TICKETS|0
+RULE|RESPAWN_DELAY|0
+RULE|MEDIC_REQUIRED|1
+RULE|LOGISTICS_PRESET|scarce
+FACTION|players|US|Player Faction|1|6
+FACTION|enemy|USSR|Enemy Faction|0|0
+ROLE|rifleman|Rifleman|0|0
+ROLE|medic|Medic|2|0
+OBJECTIVE|destroy_radio_station_1|DESTROY|Destroy an enemy radio station|players|AVAILABLE
+UNRESOLVED_ASSET|destroy_radio_station_1|objective.radio_station
+OBJECTIVE|rescue_prisoner_2|RESCUE|Rescue a prisoner|players|LOCKED
+REQUIRES|rescue_prisoner_2|destroy_radio_station_1
+UNRESOLVED_ASSET|rescue_prisoner_2|objective.prisoner
+AIPROFILE|enemy_patrol|enemy|1|Patrol
+AIPROFILE|enemy_assault|enemy|1|Assault
+DIRECTOR|enemy_counterattack|1|300|10|1.0
+ENCOUNTER|enemy_counterattack|reinforcement|USSR|2|2|enemy_assault|
+VICTORY|ALL_REQUIRED_OBJECTIVES|destroy_radio_station_1,rescue_prisoner_2

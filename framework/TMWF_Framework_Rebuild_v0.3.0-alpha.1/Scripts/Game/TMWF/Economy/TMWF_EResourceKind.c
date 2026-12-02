@@ -1,0 +1,8 @@
+enum TMWF_EResourceKind
+{
+	SUPPLIES,
+	AMMUNITION,
+	FUEL,
+	REPAIR,
+	CONSTRUCTION
+}

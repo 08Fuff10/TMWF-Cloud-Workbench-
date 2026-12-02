@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "scenario": {
+    "id": "rescue_mission",
+    "title": "Rescue Mission",
+    "description": "Create a 6-player co-op mission on Everon at night. US troops start from a FOB. First destroy an enemy radio station, then rescue a prisoner. After the rescue, launch a Soviet counterattack with two infantry groups and two vehicles. Difficulty hard, low ammunition, no respawns, medic required, and randomize enemy positions.",
+    "template": "rescue",
+    "map": "everon"
+  },
+  "players": {
+    "min": 1,
+    "max": 6,
+    "faction": "US",
+    "respawn": {
+      "mode": "disabled",
+      "tickets": 0,
+      "delaySeconds": 0
+    }
+  },
+  "environment": {
+    "time": "02:00",
+    "weather": "dynamic"
+  },
+  "difficulty": {
+    "preset": "hard",
+    "enemyMultiplier": 1.3,
+    "reinforcementMultiplier": 1.25,
+    "aiBudgetMultiplier": 1.25
+  },
+  "rules": {
+    "medicRequired": true,
+    "logisticsPreset": "scarce",
+    "stealthPreferred": false,
+    "friendlyFirePolicy": "warn"
+  },
+  "objectives": [
+    {
+      "id": "destroy_radio_station_1",
+      "type": "destroy",
+      "title": "Destroy an enemy radio station",
+      "description": "destroy an enemy radio station",
+      "ownerFaction": "US",
+      "required": true,
+      "requires": [],
+      "location": {
+        "mode": "auto",
+        "mapPoint": "",
+        "radius": 30
+      },
+      "target": {
+        "asset": "objective.radio_station",
+        "count": 1
+      },
+      "completion": {
+        "mode": "framework_default"
+      }
+    },
+    {
+      "id": "rescue_prisoner_2",
+      "type": "rescue",
+      "title": "Rescue a prisoner",
+      "description": "rescue a prisoner",
+      "ownerFaction": "US",
+      "required": true,
+      "requires": [
+        "destroy_radio_station_1"
+      ],
+      "location": {
+        "mode": "auto",
+        "mapPoint": "",
+        "radius": 30
+      },
+      "target": {
+        "asset": "objective.prisoner",
+        "count": 1
+      },
+      "completion": {
+        "mode": "framework_default"
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "enemy_counterattack",
+      "type": "reinforcement",
+      "faction": "USSR",
+      "trigger": {
+        "event": "after_last_objective"
+      },
+      "groups": 2,
+      "vehicles": 2,
+      "aiProfile": "enemy_assault",
+      "spawn": {
+        "mode": "auto",
+        "mapPoint": "",
+        "radius": 100
+      }
+    }
+  ],
+  "locations": {},
+  "content": {
+    "enemyFaction": "USSR",
+    "requiredPacks": []
+  },
+  "requestedCapabilities": [],
+  "authoring": {
+    "seed": 1337,
+    "randomizeLocations": true,
+    "source": "natural_language_prompt",
+    "compiler": "tmwf-heuristic-v1",
+    "sourcePrompt": "Create a 6-player co-op mission on Everon at night. US troops start from a FOB. First destroy an enemy radio station, then rescue a prisoner. After the rescue, launch a Soviet counterattack with two infantry groups and two vehicles. Difficulty hard, low ammunition, no respawns, medic required, and randomize enemy positions.",
+    "notes": [],
+    "generatedAtUtc": "2026-12-02T17:40:40+00:00"
+  }
+}

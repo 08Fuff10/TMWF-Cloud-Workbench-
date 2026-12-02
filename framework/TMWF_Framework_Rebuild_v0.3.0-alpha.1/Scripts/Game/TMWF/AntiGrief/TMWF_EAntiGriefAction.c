@@ -1,0 +1,7 @@
+enum TMWF_EAntiGriefAction
+{
+	NONE,
+	WARN,
+	RESTRICT,
+	KICK_RECOMMENDED
+}

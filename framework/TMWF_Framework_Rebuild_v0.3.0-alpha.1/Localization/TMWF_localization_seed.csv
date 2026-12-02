@@ -1,0 +1,9 @@
+StringID,Target_en_us,Comment
+TMWF-Framework-Ready,TMWF framework ready,Framework startup notification
+TMWF-Network-Rejected,Network protocol mismatch,Handshake failure
+TMWF-AntiGrief-Warn,Warning: harmful team behavior detected,Anti-grief warning
+TMWF-AntiGrief-Restricted,Gameplay privileges restricted,Anti-grief restriction
+TMWF-AntiGrief-KickRecommended,Removal recommended due to repeated harmful behavior,Admin-facing anti-grief escalation
+TMWF-Objective-Completed,Objective completed,Objective notification
+TMWF-Objective-Failed,Objective failed,Objective notification
+TMWF-Rank-Up,Rank increased,Progression notification

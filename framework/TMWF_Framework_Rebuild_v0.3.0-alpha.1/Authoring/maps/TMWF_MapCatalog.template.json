@@ -1,0 +1,19 @@
+{
+  "catalogVersion": 1,
+  "maps": [
+    {
+      "id": "everon",
+      "displayName": "Everon",
+      "worldResource": "",
+      "points": [],
+      "notes": "Capture named points with the TMWF Map Point Capture Workbench plugin."
+    },
+    {
+      "id": "arland",
+      "displayName": "Arland",
+      "worldResource": "",
+      "points": [],
+      "notes": "Capture named points with the TMWF Map Point Capture Workbench plugin."
+    }
+  ]
+}

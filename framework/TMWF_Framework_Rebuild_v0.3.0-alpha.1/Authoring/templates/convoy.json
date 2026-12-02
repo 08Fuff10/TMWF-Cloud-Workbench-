@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "scenario": {
+    "id": "template",
+    "title": "Template",
+    "description": "",
+    "template": "convoy",
+    "map": "unspecified"
+  },
+  "players": {
+    "min": 1,
+    "max": 8,
+    "faction": "US",
+    "respawn": {
+      "mode": "unlimited",
+      "tickets": 0,
+      "delaySeconds": 10
+    }
+  },
+  "environment": {
+    "time": "12:00",
+    "weather": "dynamic"
+  },
+  "difficulty": {
+    "preset": "normal",
+    "enemyMultiplier": 1.0,
+    "reinforcementMultiplier": 1.0,
+    "aiBudgetMultiplier": 1.0
+  },
+  "rules": {
+    "medicRequired": false,
+    "logisticsPreset": "normal",
+    "stealthPreferred": false,
+    "friendlyFirePolicy": "warn"
+  },
+  "objectives": [
+    {
+      "id": "escort_convoy",
+      "type": "convoy",
+      "title": "Escort the convoy",
+      "description": "",
+      "ownerFaction": "US",
+      "required": true,
+      "requires": [],
+      "location": {
+        "mode": "auto",
+        "mapPoint": "",
+        "radius": 30
+      },
+      "target": {
+        "asset": "objective.convoy",
+        "count": 1
+      },
+      "completion": {
+        "mode": "framework_default"
+      }
+    }
+  ],
+  "encounters": [],
+  "locations": {},
+  "content": {
+    "enemyFaction": "USSR",
+    "requiredPacks": []
+  },
+  "requestedCapabilities": [],
+  "authoring": {
+    "seed": 1337,
+    "randomizeLocations": true,
+    "source": "template",
+    "compiler": "none",
+    "sourcePrompt": "",
+    "notes": []
+  }
+}

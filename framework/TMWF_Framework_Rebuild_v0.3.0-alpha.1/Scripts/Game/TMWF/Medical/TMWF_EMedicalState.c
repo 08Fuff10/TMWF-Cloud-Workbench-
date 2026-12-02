@@ -1,0 +1,9 @@
+enum TMWF_EMedicalState
+{
+	HEALTHY,
+	WOUNDED,
+	DOWNED,
+	STABILIZED,
+	REVIVED,
+	DEAD
+}
