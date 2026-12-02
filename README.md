@@ -1,59 +1,99 @@
 # TMWF Cloud Workbench
 
-AI-assisted cloud development environment for Arma Reforger, using the original Enfusion Workbench, automated script validation and optional MCP integration.
+Develop Arma Reforger mods on a Linux host using the original Windows Enfusion Workbench through Steam Proton, with a Python runner, local MCP tools and SSH access from a phone.
 
-**Status: v0.1.0 bootstrap (experimental).** Eight local Python unit tests passed using synthetic logs. Native Workbench compilation, Windows cloud deployment and MCP integration have not yet been validated. No cloud resources have been provisioned.
+**Status: 0.2.0-dev, experimental Linux implementation.** Local synthetic process/protocol tests pass. Original Workbench compilation, real PAK creation, editor usability, an external AI-client connection and phone-to-cloud acceptance have not been verified. No cloud host has been provisioned and no Steam login has been performed by this project task.
 
-## Quick start
+## What is implemented
 
-1. Prepare a Windows x64 host (CPU-only with experimental WARP fallback, or a GPU VM). Initial sizing estimate: 8 vCPU, 32 GB RAM, 100–150 GB SSD.
-2. Install Steam, Arma Reforger and Arma Reforger Tools in matching version lines. Use your own licensed account and comply with the host's and Steam's terms. Never give account credentials to an agent.
-3. Install Python 3.10+ and Git. Install Node.js 20+ if using the optional MCP integration.
-4. Start Steam and Workbench interactively once; resolve project dependencies and locate the Workbench executable. Keep an isolated copy of the mod project.
-5. Run the wrapper from the repository directory (adjust paths):
+| Component | Available behavior | Evidence so far |
+| --- | --- | --- |
+| Runner | Native Windows or Linux/Proton launch, explicit paths/prefix, unique profiles, reports, locking and timeout cleanup | Synthetic subprocess tests |
+| Validation | Explicit validation text plus exit status and fresh logs; errors override success | Synthetic positive/negative controls |
+| Local packing | Separate ResourceManager invocation, new output directory, PAK size/hash inventory | Synthetic artifact test |
+| Host doctor | Read-only installation, disk, graphics and display inventory | Executed in the development environment; blocked for Workbench |
+| MCP | Local stdio adapter, pinned protocol 2025-06-18; project reads, local API lookup, validation and isolated repairs | Real stdio exchange and synthetic integrated repair |
+| Repairs | External client supplies script edits; persisted maximum of three attempts | Synthetic process and state tests |
+| Phone access | SSH job submission/status/download; worker survives submitter exit | Local detached-worker and argument-quoting tests; real phone/SSH link pending |
 
-```powershell
-py -3 cloud_compile.py --exe "C:\Program Files (x86)\Steam\steamapps\common\Arma Reforger Tools\ArmaReforgerWorkbenchSteamDiag.exe" --game "C:\Program Files (x86)\Steam\steamapps\common\Arma Reforger" --project "C:\TMWF\addons\TMWF\TMWF.gproj" --warp
-```
+## Linux quick start
 
-Use `--dry-run` to print the command without launching the compiler. `--warp` enables the documented software-rendering fallback; CPU-only compatibility is unverified. Omit it on a GPU host if appropriate. Use `--timeout 1200` for slow hosts and `--config PC` when appropriate (default: ALL).
+Use an authorized Linux x86-64 host with a functioning desktop/graphics stack and enough storage for the game, Tools, Proton and mods. Install Steam and matching Arma Reforger/Tools versions using your own authorized account. Launch the Tools through Steam once to initialize their prefix. Python 3.10+ and Git are required; the included adapter has no Python package dependencies.
 
-Each run writes a JSON report and available logs to a unique folder under `runs/`. Isolated profiles may need additional dependency setup. Logs written outside the isolated profile must be collected separately. An exit code of zero alone does not establish a successful compilation; success-text matching is heuristic until verified against actual Workbench output.
-
-## Local tests
+Copy `workbench.example.json` to `workbench.local.json` and replace every example path with the actual installation. Point `project` to an addon created/opened successfully in Workbench. `prefix` means the compatdata directory containing `pfx`, not `pfx` itself. After validation, retain the exact tested Proton version rather than relying on automatic selection.
 
 ```bash
-python -m unittest -v
+cp workbench.example.json workbench.local.json
+python3 workbench_doctor.py --settings workbench.local.json
+python3 cloud_compile.py --settings workbench.local.json --dry-run
 ```
 
-These tests do not require Workbench and do not compile Enforce Script.
+The doctor exits nonzero while prerequisites are missing. A dry run starts nothing and writes no run directory; inspect `ready_to_attempt` and `preflight_errors` even when its exit code is zero.
 
-## Optional MCP integration
+On the prepared host, run the disposable compiler controls. The destination must not already exist:
 
-The sample `mcp.example.json` targets the third-party [Enfusion Workbench MCP](https://github.com/Goldwep/enfusion-workbench-mcp), not an official Bohemia or ChatGPT connector. Review dependencies and pin a reviewed commit before installation. Build the project according to its own instructions, adapt the example paths and register it with a compatible local MCP client. Keep its Workbench network API on loopback; use an authenticated remote desktop or VPN rather than exposing ports publicly. Restrict tools, operate on a working copy and review diffs. Remove temporary Workbench handlers before publishing.
+```bash
+python3 acceptance_control.py --settings workbench.local.json --destination /home/cloud/tmwf-controls/first-run --run
+```
 
-## Acceptance and roadmap
+This generates a candidate addon, runs valid / deliberate syntax error / restored controls, saves the original logs and restores the script. Its format must still be verified with the installed Workbench. A failed scaffold is not proof that all Linux execution is impossible. Start with a known-good Workbench-created addon if needed.
 
-- [x] Compiler invocation and report wrapper
-- [x] Local unit tests
-- [x] Example MCP configuration
-- [ ] Provision an authorized Windows test host
-- [ ] Validate an unchanged vanilla project and a known-good addon
-- [ ] Insert a deliberate syntax error in a disposable addon, confirm failure, revert and retest
-- [ ] Calibrate log detection and profile/dependency handling
-- [ ] Compare CPU/WARP and GPU cost, performance and reliability
-- [ ] Validate MCP connectivity and pin versions
-- [ ] Implement a bounded AI repair loop and review workflow
-- [ ] Validate TMWF Framework compilation and runtime behavior
+```bash
+python3 cloud_compile.py --settings workbench.local.json
+python3 cloud_compile.py --settings workbench.local.json --action pack
+```
 
-## Agent safety
+Packing and validation are separate. No command publishes to Workshop. The interactive editor and real mod runtime need separate acceptance after compiler control results are understood.
 
-The proposed agent may read project files, make small patches in an isolated working copy and run up to three repair iterations. Stop on dependency conflicts, ambiguous tool results or unconfirmed validation. Return diffs, logs and reports for review. No automatic publishing, credential changes or cloud purchases. These are design requirements, not an implemented autonomous agent.
+## Reading results
 
-## References
+Each actual attempt writes `report.json` and collected logs under the configured output directory. Reports include command arguments, selected launch environment, process return code, duration, compiler/project hashes, available Steam build IDs and artifact hashes. They never dump the inherited environment.
 
-- [Official Workbench startup parameters](https://community.bistudio.com/wiki/Arma_Reforger:Startup_Parameters)
-- [Workbench validation discussion](https://feedback.bistudio.com/T181951)
-- [Third-party MCP implementation](https://github.com/Goldwep/enfusion-workbench-mcp)
+- `validation_reported_success`: the process returned zero, no recognized errors appeared and explicit validation-success text was collected. The parser is heuristic until calibrated on actual Workbench logs.
+- `pack_artifacts_created`: fresh nonempty PAK files exist and no recognized process/log failure was found. This does not establish that the package loads in the game.
+- `unconfirmed`, missing/incomplete logs, failed preflight, timeouts and process errors are unsuccessful outcomes.
+- `native_acceptance_confirmed` remains false: the tools report observations; project acceptance also requires genuine installed-compiler controls, editor/runtime tests and review.
 
-No third-party game binaries are included. Project license has not yet been selected.
+Stale fallback log contents are excluded. The default collection limits are 16 MiB per log and 64 MiB total; exceeding them yields `log_collection_incomplete`. Review and retain the original large logs separately before adjusting limits.
+
+See [Linux operations](docs/LINUX.md) for graphics/session paths, host choices, backup and recovery. Windows callers can still use `cloud_compile.py --launcher native` with Windows paths; `--warp` is limited to that backend. The default validation configuration is now `PC`; specify `--config ALL` explicitly when required.
+
+## MCP and bounded repairs
+
+Adapt `mcp.example.json` to an actual compatible MCP client running on the prepared host. This is a local stdio server with no network listener. It does not automatically connect to ChatGPT or any other hosted client. `api_search` searches the installed, unpacked Workbench API documentation when `--api-root` is supplied; search bounds and incomplete scans are reported.
+
+The client can read project files and call `compile_project`. `repair_start` creates a separate project copy and runs its baseline. If compiler errors are recognized, `repair_apply` accepts up to 12 script edits totaling at most 100,000 UTF-8 bytes per attempt, and runs validation again. The session persists a maximum of three repair attempts, a cumulative diff and report history. Ambiguous results stop the session. Repairs never merge themselves into the original project.
+
+The adapter contains no model, paid API call or self-generating repair logic: the attached AI client proposes edits. The existing external Enfusion MCP projects are optional references; their live Workbench bridge is not required by this workflow.
+
+## Access from a phone
+
+The host needs an existing authorized SSH connection and the same desktop-session access used for the successful Proton test. No public Workbench/MCP port is opened. On Termux with Python and OpenSSH, copy `phone_remote.py` and replace the example host/paths:
+
+```bash
+python3 phone_remote.py doctor --host cloud@YOUR_HOST --remote-dir /home/cloud/TMWF-Cloud-Workbench --settings /home/cloud/TMWF-Cloud-Workbench/workbench.local.json
+python3 phone_remote.py start --host cloud@YOUR_HOST --remote-dir /home/cloud/TMWF-Cloud-Workbench --settings /home/cloud/TMWF-Cloud-Workbench/workbench.local.json
+```
+
+`start` returns a job ID. Use `status --job RETURNED_JOB_ID` with the same connection arguments. `download --job RETURNED_JOB_ID --output job-evidence.zip` retrieves the report and only its recorded logs/artifacts; the local output must not already exist. SSH authentication and host-key verification use the existing OpenSSH configuration. A missing/untrusted connection fails rather than prompting for a password inside the helper.
+
+Jobs persist evidence across disconnection. A host reboot interrupts an unfinished job; status reports that interruption instead of pretending it completed or restarting billable work.
+
+## Tests and project state
+
+```bash
+python3 -m unittest -v
+```
+
+The suite uses synthetic logs, fake compiler subprocesses and generated protocol fixtures. It does not install Steam, compile Enforce Script or produce genuine game packages. CI runs Python 3.10 and 3.13 on Ubuntu and Windows; Linux-specific process tests are skipped on Windows.
+
+[Current completion status and remaining gates](docs/STATUS.md) maps the 14 project steps to actual evidence. Keep real runs, personal paths, credentials, game data and repair workspaces out of version control. The project license is still undecided; this change does not add a license on the owner's behalf.
+
+## Primary references
+
+- [Bohemia Workbench startup parameters](https://community.bistudio.com/wiki/Arma_Reforger:Startup_Parameters)
+- [Bohemia validation/exit-code issue](https://feedback.bistudio.com/T181951)
+- [Valve Proton](https://github.com/ValveSoftware/Proton)
+- [Linux launch observations by the Enfusion MCP maintainer](https://github.com/fma-rc/enfusion-mcp/blob/1225442b09d20c49fc9ab6f5d2e2b1d8e7c9668c/docs/LINUX_PROTON.md)
+- [MCP stdio transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports)
+- [MCP tool messages](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
