@@ -7,14 +7,14 @@ The software preparation is implemented; the Linux Workbench MVP is not accepted
 | Step | Current state | Actual evidence / remaining gate |
 | --- | --- | --- |
 | 1. Repository and independent probe | Implemented | Separate Linux branch; disposable probe generator; pull request review still required |
-| 2. Suitable Linux host | Investigated, blocked | Current workspace: Debian 13, x86-64, 9 logical CPUs, about 9.73 GiB RAM / 18.4 GiB free, no GPU/display/Steam/Proton; no suitable free desktop host confirmed |
+| 2. Suitable Linux host | Investigated, blocked | Current workspace: Debian 13, x86-64, 9 logical CPUs, about 9.73 GiB RAM / 18.4 GiB free, no GPU/display/Steam/Proton; user confirmed no existing host and requested no new booking; no suitable free desktop host confirmed |
 | 3. Remote access | Software prepared | SSH-only phone helper; no new host access configured, no real phone test |
 | 4. Steam, Proton, game and Tools | Blocked | Python/Git available for development; required runtime installation and personal Steam login absent |
 | 5. Interactive Workbench | Blocked | Needs the authorized prepared host and a real editor session |
 | 6. Original compiler controls | Harness prepared, unvalidated | Three-stage candidate/error/restored harness, hashes and evidence; no original compiler run |
 | 7. Linux runner | Implemented, synthetic-tested | Proton path/prefix/environment, Tools cwd, Z: paths and explicit addons |
 | 8. Logs and failures | Implemented, synthetic-tested | Explicit success, error precedence, fresh fallback bytes, bounded logs, lock and descendant cleanup; real-log calibration pending |
-| 9. Tests and CI | Local tests pass; remote CI pending | 62 tests on Linux/Python 3.12.16, including synthetic process/protocol flows; CI matrix Ubuntu/Windows × Python 3.10/3.13 |
+| 9. Tests and CI | Local tests pass; CI results tracked in GitHub | 62 tests on Linux/Python 3.12.16, including synthetic process/protocol flows; CI matrix Ubuntu/Windows × Python 3.10/3.13; see the checks on [PR #1](https://github.com/08Fuff10/TMWF-Cloud-Workbench-/pull/1) for the current commit |
 | 10. AI integration | Adapter implemented | stdio messages and local API lookup tested with fixtures; actual external AI client and installed API corpus not connected |
 | 11. Bounded repair | Implemented, synthetic-tested | Isolated copy, validated script edits, persisted three-attempt maximum, cumulative diff; original-compiler/model acceptance pending |
 | 12. Package and game runtime | Backend implemented, unvalidated | Separate pack command and synthetic artifact checks; no genuine PAK or game/console load test |

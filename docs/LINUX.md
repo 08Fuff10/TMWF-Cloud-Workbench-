@@ -14,7 +14,7 @@ Free-resource research does not establish an available suitable desktop host:
 
 | Route checked | Official information | Decision for this project |
 | --- | --- | --- |
-| Existing user-owned Linux machine | No machine/access has been supplied | Best next check; no new rental is necessary if suitable hardware already exists |
+| Existing user-owned Linux machine | User confirmed that no host exists yet | Best next check; no new rental is necessary if suitable hardware already exists |
 | OCI Always Free | AMD micro has 1 GB RAM; the larger free Ampere offer is Arm | Neither is a confirmed fit for this x86-64 desktop/Proton workflow |
 | GitHub Codespaces personal allowance | Limited metered core hours and GB-month storage; excess usage can be charged | Useful development option; no verified Workbench desktop/graphics installation selected |
 | Commercial Linux GPU host | Requires a concrete vendor quote, storage and account access | Not booked; cost approval and host details still needed |

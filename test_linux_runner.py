@@ -43,7 +43,7 @@ class CoreTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)/'config.json'
             path.write_text(json.dumps({'project': 'My Mod/Test.gproj'}))
-            self.assertEqual(Path(runner.load_settings(path)['project']), Path(temp)/'My Mod/Test.gproj')
+            self.assertEqual(Path(runner.load_settings(path)['project']), Path(temp).resolve()/'My Mod/Test.gproj')
 
     def test_unknown_setting_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
