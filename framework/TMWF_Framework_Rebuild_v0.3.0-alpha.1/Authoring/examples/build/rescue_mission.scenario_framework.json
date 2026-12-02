@@ -1,0 +1,62 @@
+{
+  "format": "TMWF_ScenarioFrameworkAdapterManifest",
+  "version": 1,
+  "scenarioId": "rescue_mission",
+  "map": "everon",
+  "hostWorldRequired": true,
+  "engineGate": "Workbench must validate the host world, Scenario Framework prefab hierarchy, component placement, and task behavior.",
+  "verifiedConceptClasses": {
+    "taskLayer": "SCR_ScenarioFrameworkLayerTask",
+    "taskSlot": "SCR_ScenarioFrameworkSlotTask",
+    "spawnAction": "SCR_ScenarioFrameworkActionSpawnObjects"
+  },
+  "objectives": [
+    {
+      "id": "destroy_radio_station_1",
+      "order": 0,
+      "type": "destroy",
+      "title": "Destroy an enemy radio station",
+      "requires": [],
+      "adapterIntent": "task",
+      "recommendedContainerClass": "SCR_ScenarioFrameworkLayerTask",
+      "targetAsset": "objective.radio_station",
+      "location": {
+        "mode": "auto",
+        "mapPoint": "",
+        "radius": 30
+      }
+    },
+    {
+      "id": "rescue_prisoner_2",
+      "order": 1,
+      "type": "rescue",
+      "title": "Rescue a prisoner",
+      "requires": [
+        "destroy_radio_station_1"
+      ],
+      "adapterIntent": "task",
+      "recommendedContainerClass": "SCR_ScenarioFrameworkLayerTask",
+      "targetAsset": "objective.prisoner",
+      "location": {
+        "mode": "auto",
+        "mapPoint": "",
+        "radius": 30
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "enemy_counterattack",
+      "adapterIntent": "spawn_sequence",
+      "recommendedSpawnActionClass": "SCR_ScenarioFrameworkActionSpawnObjects",
+      "requires": [],
+      "groups": 2,
+      "vehicles": 2,
+      "spawn": {
+        "mode": "auto",
+        "mapPoint": "",
+        "radius": 100
+      }
+    }
+  ]
+}

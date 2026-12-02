@@ -1,0 +1,8 @@
+enum TMWF_EObjectiveState
+{
+	LOCKED,
+	AVAILABLE,
+	ACTIVE,
+	COMPLETED,
+	FAILED
+}

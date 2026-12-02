@@ -1,0 +1,8 @@
+GameProject {
+ ID "TMWFFramework"
+ GUID "C4BC27F3F44E3E43"
+ TITLE "TMWF Framework"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+}

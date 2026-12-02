@@ -1,0 +1,1 @@
+Create a 6-player co-op mission on Everon at night. US troops start from a FOB. First destroy an enemy radio station, then rescue a prisoner. After the rescue, launch a Soviet counterattack with two infantry groups and two vehicles. Difficulty hard, low ammunition, no respawns, medic required, and randomize enemy positions.

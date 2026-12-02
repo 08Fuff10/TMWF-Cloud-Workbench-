@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "warnings": [
+    "Unresolved asset: objective.prisoner",
+    "Unresolved asset: objective.radio_station"
+  ],
+  "stats": {
+    "objectives": 2,
+    "encounters": 1,
+    "resolvedAssets": 0,
+    "resolvedMapPoints": 0,
+    "directives": 21
+  },
+  "spec": "Authoring/examples/build/rescue_mission.scenario.json",
+  "plan": "Authoring/examples/build/rescue_mission.tmwfplan",
+  "scenarioFrameworkManifest": "Authoring/examples/build/rescue_mission.scenario_framework.json"
+}

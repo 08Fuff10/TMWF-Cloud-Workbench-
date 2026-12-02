@@ -1,0 +1,8 @@
+enum TMWF_EModuleState
+{
+	REGISTERED = 0,
+	INITIALIZED,
+	RUNNING,
+	STOPPED,
+	FAILED
+}

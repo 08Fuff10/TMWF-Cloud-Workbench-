@@ -1,0 +1,8 @@
+enum TMWF_EFrameworkState
+{
+	STOPPED = 0,
+	STARTING,
+	RUNNING,
+	STOPPING,
+	FAILED
+}

@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tmwf.local/schema/TMWF_ScenarioSpec.schema.json",
+  "title": "TMWF ScenarioSpec",
+  "description": "Engine-neutral scenario description produced from a natural-language prompt.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "scenario",
+    "players",
+    "environment",
+    "difficulty",
+    "rules",
+    "objectives",
+    "content",
+    "authoring"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "scenario": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "template",
+        "map"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "template": {
+          "type": "string"
+        },
+        "map": {
+          "type": "string"
+        }
+      }
+    },
+    "players": {
+      "type": "object",
+      "required": [
+        "min",
+        "max",
+        "faction",
+        "respawn"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "faction": {
+          "type": "string"
+        },
+        "respawn": {
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "disabled",
+                "unlimited",
+                "tickets"
+              ]
+            },
+            "tickets": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "delaySeconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3600
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "type": "string"
+        },
+        "weather": {
+          "type": "string"
+        }
+      }
+    },
+    "difficulty": {
+      "type": "object",
+      "required": [
+        "preset"
+      ],
+      "properties": {
+        "preset": {
+          "enum": [
+            "easy",
+            "normal",
+            "hard",
+            "extreme",
+            "custom"
+          ]
+        },
+        "enemyMultiplier": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5
+        },
+        "reinforcementMultiplier": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5
+        },
+        "aiBudgetMultiplier": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5
+        }
+      }
+    },
+    "rules": {
+      "type": "object"
+    },
+    "objectives": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/objective"
+      }
+    },
+    "encounters": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/encounter"
+      }
+    },
+    "locations": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/location"
+      }
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "enemyFaction": {
+          "type": "string"
+        },
+        "requiredPacks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requestedCapabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authoring": {
+      "type": "object",
+      "required": [
+        "seed"
+      ],
+      "properties": {
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "randomizeLocations": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string"
+        },
+        "compiler": {
+          "type": "string"
+        },
+        "sourcePrompt": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "location": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "auto",
+            "map_point",
+            "coordinates",
+            "relative"
+          ]
+        },
+        "mapPoint": {
+          "type": "string"
+        },
+        "coordinates": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "category": {
+          "type": "string"
+        }
+      }
+    },
+    "objective": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title",
+        "requires",
+        "location"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "type": {
+          "enum": [
+            "capture",
+            "attack_defend",
+            "destroy",
+            "escort",
+            "retrieve",
+            "hold",
+            "search",
+            "rescue",
+            "convoy",
+            "custom"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "ownerFaction": {
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "target": {
+          "type": "object"
+        },
+        "completion": {
+          "type": "object"
+        }
+      }
+    },
+    "encounter": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "faction"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "type": {
+          "type": "string"
+        },
+        "faction": {
+          "type": "string"
+        },
+        "groups": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "vehicles": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "aiProfile": {
+          "type": "string"
+        },
+        "spawn": {
+          "$ref": "#/$defs/location"
+        },
+        "trigger": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

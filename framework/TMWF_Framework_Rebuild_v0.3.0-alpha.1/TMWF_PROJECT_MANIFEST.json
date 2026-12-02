@@ -1,0 +1,17 @@
+{
+  "name": "TMWF Framework",
+  "version": "0.3.0-alpha.1",
+  "api": 2,
+  "networkProtocol": 1,
+  "configVersion": 3,
+  "saveVersion": 2,
+  "creatorTag": "TMWF_",
+  "projectGuid": "C4BC27F3F44E3E43",
+  "targetReforger": "1.9.0.42",
+  "dependencyPolicy": "vanilla-only",
+  "engineValidated": false,
+  "scenarioSpecVersion": 1,
+  "scenarioPlanVersion": 1,
+  "authoringLanguage": "en",
+  "primaryGoal": "prompt-driven scenario authoring"
+}
