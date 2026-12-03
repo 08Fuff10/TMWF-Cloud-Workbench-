@@ -1,18 +1,16 @@
 {
   "mcpServers": {
-    "enfusion-mcp": {
-      "command": "node",
+    "tmwf-local-runner": {
+      "command": "python3",
       "args": [
-        "C:/TMWF/enfusion-workbench-mcp/dist/index.js"
-      ],
-      "env": {
-        "ENFUSION_WORKBENCH_PATH": "C:/Program Files (x86)/Steam/steamapps/common/Arma Reforger Tools",
-        "ENFUSION_GAME_PATH": "C:/Program Files (x86)/Steam/steamapps/common/Arma Reforger",
-        "ENFUSION_PROJECT_PATH": "C:/TMWF/addons",
-        "ENFUSION_WORKBENCH_HOST": "127.0.0.1",
-        "ENFUSION_WORKBENCH_PORT": "5775",
-        "ENFUSION_TOOLSET": "core"
-      }
+        "/home/cloud/TMWF-Cloud-Workbench/tmwf_mcp.py",
+        "--settings",
+        "/home/cloud/TMWF-Cloud-Workbench/workbench.local.json",
+        "--sessions",
+        "/home/cloud/tmwf-repair-sessions",
+        "--api-root",
+        "/home/cloud/.local/share/Steam/steamapps/common/Arma Reforger Tools/Workbench/docs"
+      ]
     }
   }
 }

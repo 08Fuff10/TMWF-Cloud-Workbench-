@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "launcher": "proton",
+  "exe": "/home/cloud/.local/share/Steam/steamapps/common/Arma Reforger Tools/ArmaReforgerWorkbenchSteamDiag.exe",
+  "game": "/home/cloud/.local/share/Steam/steamapps/common/Arma Reforger",
+  "project": "/home/cloud/mods/Example/Example.gproj",
+  "steam_root": "/home/cloud/.local/share/Steam",
+  "prefix": "/home/cloud/.local/share/Steam/steamapps/compatdata/1874910",
+  "proton": "/home/cloud/.local/share/Steam/steamapps/common/Proton - Experimental/proton",
+  "output": "/home/cloud/tmwf-runs",
+  "config": "PC",
+  "timeout": 600,
+  "tools_build": "unknown",
+  "warp": false,
+  "launch_env": {}
+}

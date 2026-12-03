@@ -6,3 +6,7 @@ runs/
 .env.*
 mcp.local.json
 *.log
+*.local.json
+repair-sessions/
+acceptance-local/
+.tmwf-runner.lock
