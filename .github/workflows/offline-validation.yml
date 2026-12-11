@@ -27,3 +27,5 @@ jobs:
         run: python3 -m unittest discover -v
       - name: Verify the Hermes adapter help
         run: python3 hermes_review.py --help
+      - name: Framework static and authoring tests
+        run: python3 framework/TMWF_Framework_Rebuild_v0.3.0-alpha.1/tools/TMWF_RunTests.py
