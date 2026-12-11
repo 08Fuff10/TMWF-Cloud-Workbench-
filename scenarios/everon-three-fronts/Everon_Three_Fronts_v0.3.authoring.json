@@ -1,0 +1,274 @@
+{
+  "format": "everon-three-fronts-authoring-data",
+  "version": "0.3",
+  "engineImportable": false,
+  "world": "Everon",
+  "coordinates": {
+    "axes": "X,Z in metres",
+    "type": "Bohemia sample base anchors",
+    "placementVerifiedInWorkbench": false
+  },
+  "sources": {
+    "officialAnchors": "https://github.com/BohemiaInteractive/Arma-Reforger-Samples/blob/main/SampleMod_NewFaction/Worlds/MP/CTI_Campaign_Eden_base_Layers/bases.layer",
+    "communityLayout": "https://reforger.armaplatform.com/workshop/6570BE5B3AB3E801-EveronConflictScenarioPlus",
+    "rhs": "https://reforger.armaplatform.com/workshop/595F2BF2F44836FB/changelog"
+  },
+  "match": {
+    "players": 18,
+    "playersPerFaction": 6,
+    "durationSeconds": 2700,
+    "respawnSeconds": 20,
+    "supplyEnabled": false
+  },
+  "hqDefaults": {
+    "capturable": false,
+    "sectorPoints": false,
+    "initialSpawnProtectedSeconds": 10,
+    "protectionEndsOnFiring": true,
+    "functions": [
+      "respawn_barracks",
+      "fixed_faction_kit_arsenal",
+      "aid_station",
+      "ballot_information_terminal",
+      "vehicle_motor_pool",
+      "repair_and_service_bay"
+    ]
+  },
+  "hqs": [
+    {
+      "id": "hq_west",
+      "site": "Villeneuf",
+      "faction": "EDF",
+      "anchorXZ": [
+        2909.824,
+        6493.664
+      ],
+      "grid100m": "029 064"
+    },
+    {
+      "id": "hq_north",
+      "site": "Tyrone",
+      "faction": "US",
+      "anchorXZ": [
+        5007.142,
+        8921.314
+      ],
+      "grid100m": "050 089"
+    },
+    {
+      "id": "hq_east",
+      "site": "Chotain",
+      "faction": "RU",
+      "anchorXZ": [
+        6991.033,
+        6075.385
+      ],
+      "grid100m": "069 060"
+    }
+  ],
+  "sectors": [
+    {
+      "id": "montignac",
+      "site": "Montignac",
+      "anchorXZ": [
+        5124.376,
+        6980.63
+      ],
+      "designRole": "central sector",
+      "radiusM": 85,
+      "grid100m": "051 069"
+    },
+    {
+      "id": "gravette",
+      "site": "Gravette",
+      "anchorXZ": [
+        4011.664,
+        7883.362
+      ],
+      "designRole": "west/north flank",
+      "radiusM": 65,
+      "grid100m": "040 078"
+    },
+    {
+      "id": "entre_deux",
+      "site": "Entre-Deux",
+      "anchorXZ": [
+        6014.631,
+        7178.424
+      ],
+      "designRole": "north/east flank",
+      "radiusM": 65,
+      "grid100m": "060 071"
+    },
+    {
+      "id": "figari",
+      "site": "Figari",
+      "anchorXZ": [
+        5125.889,
+        5495.677
+      ],
+      "designRole": "east/west flank",
+      "radiusM": 75,
+      "grid100m": "051 054"
+    }
+  ],
+  "distancesStraightLineM": {
+    "montignac": {
+      "hq_west": 2267,
+      "hq_north": 1944,
+      "hq_east": 2075
+    },
+    "gravette": {
+      "hq_west": 1774,
+      "hq_north": 1438,
+      "hq_east": 3485
+    },
+    "entre_deux": {
+      "hq_west": 3179,
+      "hq_north": 2013,
+      "hq_east": 1473
+    },
+    "figari": {
+      "hq_west": 2430,
+      "hq_north": 3428,
+      "hq_east": 1953
+    }
+  },
+  "sectorDefaults": {
+    "initialOwner": null,
+    "claimSeconds": 45,
+    "pointsPerTick": 1,
+    "tickSeconds": 30,
+    "functions": [
+      "capture_occupancy",
+      "public_score_status",
+      "fixed_build_slots"
+    ],
+    "fixedBuildSlots": [
+      "sandbag_cover",
+      "medical_cover"
+    ],
+    "disabled": [
+      "respawn",
+      "arsenal",
+      "vehicle_service",
+      "supply"
+    ]
+  },
+  "vehiclePoolPerFaction": [
+    {
+      "id": "utility_transport",
+      "count": 2,
+      "replacementSeconds": 120,
+      "contentCandidate": "RHS M1025 family; bind unarmed variant",
+      "enabledWhen": "verified_rhs_resource"
+    },
+    {
+      "id": "ifv",
+      "count": 1,
+      "replacementSeconds": 240,
+      "contentCandidate": "RHS Kurganets-25, same variant for all",
+      "enabledWhen": "armor_profile_and_verified_rhs_resource"
+    },
+    {
+      "id": "mbt",
+      "count": 1,
+      "replacementSeconds": 300,
+      "contentCandidate": "RHS T-90M/T-90M2, select one shared variant",
+      "enabledWhen": "armor_profile_and_verified_rhs_resource"
+    }
+  ],
+  "kits": {
+    "US": "RHS M4A1 family",
+    "RU": "RHS modern AK family; exact variant pending",
+    "EDF": "RHS M4A1 family with distinct uniforms and faction identification"
+  },
+  "rolesPerFaction": [
+    "Squad Lead",
+    "Medic",
+    "Engineer",
+    "Rifleman / Driver",
+    "Crew Commander / Gunner",
+    "Crew Driver"
+  ],
+  "ai": {
+    "defaultEnabled": false,
+    "testProfile": {
+      "guardCountPerFaction": 4,
+      "groupsPerFaction": 2,
+      "composition": [
+        "team lead",
+        "rifleman",
+        "rifleman",
+        "medic"
+      ],
+      "hqPatrolRadiusM": 150,
+      "scanRadiusM": 200,
+      "respawnSeconds": 180,
+      "canCapture": false,
+      "awardXp": false,
+      "canCrewVehicles": false,
+      "requiresHostilityAdapter": true
+    }
+  },
+  "rank": {
+    "healingXP": 10,
+    "completedBuildPoolXP": 10,
+    "captureXP": 25,
+    "killXP": 0,
+    "thresholds": [
+      0,
+      30,
+      75,
+      150
+    ]
+  },
+  "coalition": {
+    "earliestProposalSeconds": 300,
+    "voteSeconds": 60,
+    "minimumEligiblePerParty": 2,
+    "threshold": "strict majority of each eligible roster",
+    "maxActive": 1,
+    "durationSeconds": 600,
+    "expiryWarningSeconds": 30,
+    "failedVoteCooldownSeconds": 180,
+    "mergeOwnership": false,
+    "mergeScores": false
+  },
+  "construction": {
+    "workPerShovelActionMultiplier": 2,
+    "maxActiveBuiltObjectsPerSector": 2,
+    "allowedSurfaces": [
+      "designated_ground_anchor",
+      "approved_walkable_roof_or_terrace_anchor"
+    ],
+    "roofAllowedPrefabs": [
+      "sandbag_cover",
+      "medical_cover_if_clearance_passes"
+    ],
+    "requireSupport": true,
+    "rejectIntersections": true,
+    "keepAccessClear": true,
+    "serverAuthoritative": true
+  },
+  "movement": {
+    "backpackAndContentsMovementWeightMultiplier": 0,
+    "backpackAndContentsSprintEnduranceWeightMultiplier": 0,
+    "preserveOtherEquipmentWeight": true,
+    "preserveCapacity": true,
+    "preserveInjurySlowdown": true
+  },
+  "mapMarkers": {
+    "publicHQAnchors": true,
+    "hqSpawnAndServiceIcons": "own_faction_only",
+    "publicSectors": true,
+    "sectorStates": [
+      "neutral",
+      "owned",
+      "contested"
+    ],
+    "roofBuildIcons": "own_faction_at_controlled_sector_when_available",
+    "showLiveVehiclesOrTroops": false,
+    "serverAuthoritative": true
+  }
+}
