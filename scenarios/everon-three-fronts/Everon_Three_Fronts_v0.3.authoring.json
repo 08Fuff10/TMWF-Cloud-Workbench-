@@ -168,7 +168,7 @@
       "count": 1,
       "replacementSeconds": 240,
       "contentCandidate": "RHS Kurganets-25, same variant for all",
-      "enabledWhen": "verified_rhs_resource"
+      "enabledWhen": "armor_profile_and_verified_rhs_resource"
     },
     {
       "id": "mbt",
