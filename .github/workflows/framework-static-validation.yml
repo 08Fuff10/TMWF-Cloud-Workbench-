@@ -1,0 +1,24 @@
+name: TMWF Framework Static Validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  framework-static-validation:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: framework/TMWF_Framework_Rebuild_v0.3.0-alpha.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/TMWF_RunTests.py
