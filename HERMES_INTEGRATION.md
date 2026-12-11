@@ -19,10 +19,24 @@ Hermes is an optional advisory component, not a dependency of the vanilla TMWF F
 - No cloud resource, recurring task, GitHub token, API key, paid inference, or upstream installation is created by this integration.
 - No automatic patch application, command execution by the adapter beyond launching Hermes, merge, or publishing.
 - Python unit tests use mocked subprocesses; live Hermes, its version compatibility and native Enfusion compilation remain unverified until a suitable host and approved model are available.
-- Next phase: bounded isolated patch proposals, ScenarioSpec generation against the existing schema, asset resolution, and Workbench/MCP integration only after independent runtime validation and explicit approval. Preserve the vanilla-only framework core.
+- Next phase: bounded isolated patch proposals, asset resolution, and Workbench/MCP integration only after independent runtime validation. Preserve the vanilla-only framework core.
 
 ## Upstream references
 
 - https://github.com/NousResearch/hermes-agent
 - https://hermesagent.com/docs/reference/cli-commands
 - https://hermesagent.com/docs/reference/toolsets-reference
+
+## Scenario authoring bridge
+
+The existing v0.3.0-alpha.1 ScenarioSpec schema and system contract are reused without modifying the framework release. The bridge supports:
+
+- Offline prompt preparation: `python hermes_scenario.py prepare request.txt > scenario-prompt.txt`.
+- Offline acceptance of a manually or externally generated JSON candidate: `python hermes_scenario.py accept candidate.json --out reviewed.scenario.json`.
+- Explicit live generation on an isolated Hermes host: `python hermes_scenario.py generate request.txt --out reviewed.scenario.json --profile tmwf --provider YOUR_PROVIDER --model YOUR_MODEL`. This may incur provider charges and is not enabled by CI.
+
+Candidate acceptance checks JSON syntax, duplicate keys, version, basic required objects, symbolic asset/map references, and rejects direct coordinates and known direct engine identifier fields. It calls the framework's existing semantic validator (including objective dependency checks). This is not exhaustive JSON Schema validation, a proof of asset provenance, or a Workbench compile. Unknown symbolic assets must still be resolved against reviewed catalogs. No existing scenario is overwritten.
+
+Use the existing TMWF_ScenarioAuthor.py plan command with reviewed asset and map catalogs and --strict before considering deployment. Review all unresolved warnings and perform native Workbench acceptance tests. No generated candidate is automatically deployed.
+
+The GitHub Actions offline-validation workflow runs on relevant changes, uses a read-only token, and does not call Hermes, install a provider, or launch Workbench. It runs the bridge tests and existing framework test suite.
