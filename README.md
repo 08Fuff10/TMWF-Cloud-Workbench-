@@ -32,6 +32,10 @@ These tests do not require Workbench and do not compile Enforce Script.
 
 The sample `mcp.example.json` targets the third-party [Enfusion Workbench MCP](https://github.com/Goldwep/enfusion-workbench-mcp), not an official Bohemia or ChatGPT connector. Review dependencies and pin a reviewed commit before installation. Build the project according to its own instructions, adapt the example paths and register it with a compatible local MCP client. Keep its Workbench network API on loopback; use an authenticated remote desktop or VPN rather than exposing ports publicly. Restrict tools, operate on a working copy and review diffs. Remove temporary Workbench handlers before publishing.
 
+## Independent NET API probe (experimental)
+
+See [the integration review](docs/ENFUSION_INTEGRATION_REVIEW.md) for pinned upstream candidates, source findings and acceptance gates. `python workbench_net.py status` and `python workbench_net.py validate --config PC` are dry-runs by default. Only `--execute` contacts the local running Workbench. The native result is not project-identity or release proof. No live MCP or Hermes integration is activated.
+
 ## Acceptance and roadmap
 
 - [x] Compiler invocation and report wrapper
