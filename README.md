@@ -56,4 +56,12 @@ The proposed agent may read project files, make small patches in an isolated wor
 - [Workbench validation discussion](https://feedback.bistudio.com/T181951)
 - [Third-party MCP implementation](https://github.com/Goldwep/enfusion-workbench-mcp)
 
-No third-party game binaries are included. Project license has not yet been selected.
+## Legal and licensing status
+
+TMWF is an independent, unofficial hobby modding project. It is not affiliated with or endorsed by Bohemia Interactive, Valve, Nous Research, or upstream MCP maintainers. Arma Reforger and Enfusion are referenced solely to identify compatibility.
+
+Use the original, lawfully licensed game and Tools only for non-commercial recreational game-content development and testing within the applicable terms. Prefer documented public APIs; do not modify or decompile proprietary software, bypass access controls or redistribute original assets, binaries, or third-party mods. No commercial use or automatic publishing is authorized by this project policy.
+
+The repository is publicly visible but has no blanket open-source license. No new redistribution or relicensing rights are granted here; existing third-party licenses and GitHub's applicable terms remain unaffected. The source and release archives have not received complete provenance clearance. Do not treat them as legally cleared for redistribution.
+
+See [LEGAL.md](LEGAL.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [CONTRIBUTING.md](CONTRIBUTING.md) for the mandatory maintainer review before merging or releasing material.
