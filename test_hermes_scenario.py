@@ -1,3 +1,6 @@
+import copy
+import subprocess
+import sys
 import json
 from pathlib import Path
 import tempfile
@@ -10,6 +13,36 @@ class ScenarioBridgeTests(unittest.TestCase):
     def setUp(self):
         path = h.FRAMEWORK / "Authoring/examples/specs/night_raid.scenario.json"
         self.spec = json.loads(path.read_text(encoding="utf-8"))
+
+    def test_real_accept_cli_schema_regressions(self):
+        cases = [
+            ("control", None, None),
+            ("time", ("environment", "time"), 200),
+            ("delay", ("players", "respawn", "delaySeconds"), -1),
+            ("respawn", ("players", "respawn"), "unlimited"),
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            for name, keys, value in cases:
+                with self.subTest(case=name):
+                    spec = copy.deepcopy(self.spec)
+                    if keys:
+                        target = spec
+                        for key in keys[:-1]:
+                            target = target[key]
+                        target[keys[-1]] = value
+                    candidate = Path(folder) / (name + ".json")
+                    output = Path(folder) / (name + ".out.json")
+                    candidate.write_text(json.dumps(spec), encoding="utf-8")
+                    result = subprocess.run(
+                        [sys.executable, str(h.ROOT / "hermes_scenario.py"),
+                         "accept", str(candidate), "--out", str(output)],
+                        capture_output=True, text=True, timeout=30)
+                    if keys:
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertFalse(output.exists())
+                    else:
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertEqual(json.loads(output.read_text()), spec)
 
     def test_prepare_uses_framework_schema(self):
         prompt = h.prepare("Create a night mission")

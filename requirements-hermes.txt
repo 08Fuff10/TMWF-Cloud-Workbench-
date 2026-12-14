@@ -1,0 +1,2 @@
+# Optional Hermes authoring dependency; MIT license.
+jsonschema==4.26.0

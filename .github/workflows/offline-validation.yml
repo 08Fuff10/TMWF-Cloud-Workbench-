@@ -3,9 +3,10 @@ on:
   pull_request:
     paths:
       - '**.py'
+      - 'requirements-hermes.txt'
       - '.github/workflows/offline-validation.yml'
   push:
-    branches: [main, 'integration/hermes-agent']
+    branches: [main, 'integration/hermes-agent', 'fix/hermes-schema-validation']
     paths:
       - '**.py'
       - '.github/workflows/offline-validation.yml'
@@ -23,6 +24,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Install optional authoring validator
+        run: python3 -m pip install -r requirements-hermes.txt
       - name: Python offline tests
         run: python3 -m unittest discover -v
       - name: Verify the Hermes adapter help

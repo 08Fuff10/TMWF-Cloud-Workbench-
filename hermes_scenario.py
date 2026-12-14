@@ -80,8 +80,21 @@ def decode_candidate(text):
     return spec
 
 
+def validate_schema(spec):
+    try:
+        from jsonschema import Draft202012Validator
+    except ImportError as exc:
+        raise ValueError('Install requirements-hermes.txt before accepting scenarios') from exc
+    schema = json.loads(SCHEMA.read_text(encoding='utf-8'))
+    Draft202012Validator.check_schema(schema)
+    error = next(Draft202012Validator(schema).iter_errors(spec), None)
+    if error is not None:
+        raise ValueError('ScenarioSpec schema rejected candidate')
+
+
 def accept(text, output):
     spec = decode_candidate(text)
+    validate_schema(spec)
     normalized = json.dumps(spec, indent=2, ensure_ascii=True, allow_nan=False) + "\n"
     with tempfile.TemporaryDirectory() as folder:
         candidate = Path(folder) / "candidate.json"
@@ -126,7 +139,7 @@ def main(argv=None):
                 raise ValueError("Hermes failed")
             accept(result.stdout, a.out)
         if a.command != "prepare":
-            print("Candidate passed TMWF semantic validation; asset and engine validation remain pending.")
+            print("Candidate passed ScenarioSpec schema and TMWF semantic validation; asset and engine validation remain pending.")
         return 0
     except (ValueError, OSError, subprocess.TimeoutExpired, RecursionError) as exc:
         print("Scenario bridge failed: " + type(exc).__name__, file=sys.stderr)
