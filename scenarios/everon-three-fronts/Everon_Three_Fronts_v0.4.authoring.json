@@ -1,0 +1,822 @@
+{
+  "format": "everon-three-fronts-authoring-data",
+  "version": "0.4",
+  "engineImportable": false,
+  "world": "Everon",
+  "coordinates": {
+    "axes": "X,Z in metres",
+    "type": "Bohemia sample base anchors",
+    "placementVerifiedInWorkbench": false
+  },
+  "sources": {
+    "officialAnchors": "https://github.com/BohemiaInteractive/Arma-Reforger-Samples/blob/main/SampleMod_NewFaction/Worlds/MP/CTI_Campaign_Eden_base_Layers/bases.layer",
+    "communityLayout": "https://reforger.armaplatform.com/workshop/6570BE5B3AB3E801-EveronConflictScenarioPlus",
+    "rhs": "https://reforger.armaplatform.com/workshop/595F2BF2F44836FB/changelog",
+    "scenarioFramework": "https://community.bistudio.com/wiki/Arma_Reforger:Scenario_Framework",
+    "scriptAPI": "https://community.bistudio.com/wikidata/external-data/arma-reforger/ArmaReforgerScriptAPIPublic/",
+    "framework": "https://github.com/08Fuff10/TMWF-Cloud-Workbench-"
+  },
+  "match": {
+    "players": 18,
+    "playersPerFaction": 6,
+    "durationSeconds": 2700,
+    "respawnSeconds": 20,
+    "supplyEnabled": false,
+    "minimumTestPlayers": 3,
+    "minimumBalancedPlayers": 6,
+    "maximumPlayers": 18,
+    "joinInProgress": true,
+    "respawnMode": "unlimited",
+    "roundRestartSeconds": 30,
+    "victory": "highest_sector_score_at_round_end",
+    "tie": "draw",
+    "teamBalance": "maximum_six_per_faction; suggest least populated; no forced mid-round transfer",
+    "activeDefaultProfile": "infantry",
+    "intendedFullProfile": "armor"
+  },
+  "hqDefaults": {
+    "capturable": false,
+    "sectorPoints": false,
+    "initialSpawnProtectedSeconds": 10,
+    "protectionEndsOnFiring": true,
+    "functions": [
+      "respawn_barracks",
+      "fixed_faction_kit_arsenal",
+      "aid_station",
+      "ballot_information_terminal",
+      "vehicle_motor_pool",
+      "repair_and_service_bay"
+    ],
+    "spawnProtectionEndsOnHostileAction": true,
+    "spawnProtectionNoObjectiveCredit": true,
+    "access": "own_faction_only_even_in_coalition",
+    "kitReissueCooldownSeconds": 90,
+    "service": {
+      "durationSeconds": 15,
+      "cooldownSeconds": 120,
+      "maxVehiclesAtOnce": 1,
+      "stationaryRequired": true,
+      "repair": true,
+      "refuel": true,
+      "rearm": true
+    },
+    "facilityBindingRequirements": [
+      "terrain height",
+      "heading",
+      "accessible entrance",
+      "safe pedestrian path",
+      "vehicle pad clearance",
+      "two usable vehicle exit routes"
+    ]
+  },
+  "hqs": [
+    {
+      "id": "hq_west",
+      "site": "Villeneuf",
+      "faction": "EDF",
+      "anchorXZ": [
+        2909.824,
+        6493.664
+      ],
+      "grid100m": "029 064"
+    },
+    {
+      "id": "hq_north",
+      "site": "Tyrone",
+      "faction": "US",
+      "anchorXZ": [
+        5007.142,
+        8921.314
+      ],
+      "grid100m": "050 089"
+    },
+    {
+      "id": "hq_east",
+      "site": "Chotain",
+      "faction": "RU",
+      "anchorXZ": [
+        6991.033,
+        6075.385
+      ],
+      "grid100m": "069 060"
+    }
+  ],
+  "sectors": [
+    {
+      "id": "montignac",
+      "site": "Montignac",
+      "anchorXZ": [
+        5124.376,
+        6980.63
+      ],
+      "designRole": "central sector",
+      "radiusM": 85,
+      "grid100m": "051 069"
+    },
+    {
+      "id": "gravette",
+      "site": "Gravette",
+      "anchorXZ": [
+        4011.664,
+        7883.362
+      ],
+      "designRole": "west/north flank",
+      "radiusM": 65,
+      "grid100m": "040 078"
+    },
+    {
+      "id": "entre_deux",
+      "site": "Entre-Deux",
+      "anchorXZ": [
+        6014.631,
+        7178.424
+      ],
+      "designRole": "north/east flank",
+      "radiusM": 65,
+      "grid100m": "060 071"
+    },
+    {
+      "id": "figari",
+      "site": "Figari",
+      "anchorXZ": [
+        5125.889,
+        5495.677
+      ],
+      "designRole": "east/west flank",
+      "radiusM": 75,
+      "grid100m": "051 054"
+    }
+  ],
+  "distancesStraightLineM": {
+    "montignac": {
+      "hq_west": 2267,
+      "hq_north": 1944,
+      "hq_east": 2075
+    },
+    "gravette": {
+      "hq_west": 1774,
+      "hq_north": 1438,
+      "hq_east": 3485
+    },
+    "entre_deux": {
+      "hq_west": 3179,
+      "hq_north": 2013,
+      "hq_east": 1473
+    },
+    "figari": {
+      "hq_west": 2430,
+      "hq_north": 3428,
+      "hq_east": 1953
+    }
+  },
+  "sectorDefaults": {
+    "initialOwner": null,
+    "claimSeconds": 45,
+    "pointsPerTick": 1,
+    "tickSeconds": 30,
+    "functions": [
+      "capture_occupancy",
+      "public_score_status",
+      "fixed_build_slots"
+    ],
+    "fixedBuildSlots": [
+      "sandbag_cover",
+      "medical_cover"
+    ],
+    "disabled": [
+      "respawn",
+      "arsenal",
+      "vehicle_service",
+      "supply"
+    ],
+    "eligibleCapture": "living conscious players on foot in zone",
+    "hostilePresence": "pause progress",
+    "multipleAlliedClaimants": "pause if no sole eligible claimant",
+    "partnerOwned": "cannot be captured by partner",
+    "progressOnLeave": "reset when no eligible claimant remains",
+    "progressOnClaimantChange": "reset",
+    "scoringWhileContested": "continue ownership scoring until owner changes",
+    "ownershipTransfer": "atomic server event",
+    "pointsAtMatchStart": 0,
+    "defenseXP": 0
+  },
+  "vehiclePoolPerFaction": [
+    {
+      "id": "utility_transport",
+      "count": 2,
+      "replacementSeconds": 120,
+      "contentCandidate": "RHS M1025 family; bind unarmed variant",
+      "enabledWhen": "verified_rhs_resource"
+    },
+    {
+      "id": "ifv",
+      "count": 1,
+      "replacementSeconds": 240,
+      "contentCandidate": "RHS Kurganets-25, same variant for all",
+      "enabledWhen": "armor_profile_and_verified_rhs_resource"
+    },
+    {
+      "id": "mbt",
+      "count": 1,
+      "replacementSeconds": 300,
+      "contentCandidate": "RHS T-90M/T-90M2, select one shared variant",
+      "enabledWhen": "armor_profile_and_verified_rhs_resource"
+    }
+  ],
+  "kits": {
+    "US": "RHS M4A1 family",
+    "RU": "RHS modern AK family; exact variant pending",
+    "EDF": "RHS M4A1 family with distinct uniforms and faction identification"
+  },
+  "rolesPerFaction": [
+    "Squad Lead",
+    "Medic",
+    "Engineer",
+    "Rifleman / Driver",
+    "Crew Commander / Gunner",
+    "Crew Driver"
+  ],
+  "ai": {
+    "defaultEnabled": false,
+    "testProfile": {
+      "guardCountPerFaction": 4,
+      "groupsPerFaction": 2,
+      "composition": [
+        "team lead",
+        "rifleman"
+      ],
+      "hqPatrolRadiusM": 150,
+      "scanRadiusM": 200,
+      "respawnSeconds": 180,
+      "canCapture": false,
+      "awardXp": false,
+      "canCrewVehicles": false,
+      "requiresHostilityAdapter": true,
+      "compositionScope": "per group",
+      "maxActiveGuardsTotal": 12,
+      "navmeshRequired": true,
+      "coalitionReclassificationRequired": true
+    },
+    "defaultProfile": "disabled",
+    "optionalProfile": "hq_guards",
+    "noCivilianAI": true,
+    "reinforcements": false
+  },
+  "rank": {
+    "healingXP": 10,
+    "completedBuildPoolXP": 10,
+    "captureXP": 25,
+    "killXP": 0,
+    "thresholds": [
+      0,
+      30,
+      75,
+      150
+    ],
+    "awardHealOncePerEpisode": true,
+    "selfHealXP": false,
+    "stationXP": false,
+    "teamDamageFarmingXP": false,
+    "buildXP": "shared pool once per slot per round",
+    "captureMinimumContributionSeconds": 20,
+    "captureXPOncePerPlayerSectorRound": true,
+    "rankPerks": false,
+    "persistence": false,
+    "otherXP": 0
+  },
+  "coalition": {
+    "earliestProposalSeconds": 300,
+    "voteSeconds": 60,
+    "minimumEligiblePerParty": 2,
+    "threshold": "strict majority of each eligible roster",
+    "maxActive": 1,
+    "durationSeconds": 600,
+    "expiryWarningSeconds": 30,
+    "failedVoteCooldownSeconds": 180,
+    "mergeOwnership": false,
+    "mergeScores": false,
+    "maxPending": 1,
+    "eligibleRoster": "snapshot at proposal opening; connected assigned players; no duplicate reconnect ballots",
+    "yesThreshold": "strictly greater than half of each eligible roster",
+    "hqAccessShared": false,
+    "sharedSpawn": false,
+    "sharedVehicleService": false,
+    "sharedArsenal": false,
+    "sharedScores": false,
+    "thirdFactionHostile": true,
+    "coalitionExpiry": "atomic server transition; re-evaluate capture and AI targets",
+    "disconnectDoesNotChangeDenominator": true
+  },
+  "construction": {
+    "workPerShovelActionMultiplier": 2,
+    "maxActiveBuiltObjectsPerSector": 2,
+    "allowedSurfaces": [
+      "designated_ground_anchor",
+      "approved_walkable_roof_or_terrace_anchor"
+    ],
+    "roofAllowedPrefabs": [
+      "sandbag_cover",
+      "medical_cover_if_clearance_passes"
+    ],
+    "requireSupport": true,
+    "rejectIntersections": true,
+    "keepAccessClear": true,
+    "serverAuthoritative": true,
+    "supplyCost": 0,
+    "groundSlotsEnabledAfterBinding": true,
+    "roofSlotsEnabledAfterBinding": true,
+    "slotReuse": "ground or approved roof, never both",
+    "heavyRoofObjects": false,
+    "cleanupOnRoundReset": true,
+    "firstCompletionXPOnly": true,
+    "ownershipTransfer": "new owner may use existing cover; no repeat XP",
+    "serverChecks": [
+      "slot authorization",
+      "surface support",
+      "clearance",
+      "intersection",
+      "access",
+      "distance",
+      "rate limit"
+    ],
+    "bindings": null
+  },
+  "movement": {
+    "backpackAndContentsMovementWeightMultiplier": 0,
+    "backpackAndContentsSprintEnduranceWeightMultiplier": 0,
+    "preserveOtherEquipmentWeight": true,
+    "preserveCapacity": true,
+    "preserveInjurySlowdown": true
+  },
+  "mapMarkers": {
+    "publicHQAnchors": true,
+    "hqSpawnAndServiceIcons": "own_faction_only",
+    "publicSectors": true,
+    "sectorStates": [
+      "neutral",
+      "owned",
+      "contested"
+    ],
+    "roofBuildIcons": "own_faction_at_controlled_sector_when_available",
+    "showLiveVehiclesOrTroops": false,
+    "serverAuthoritative": true
+  },
+  "scenario": {
+    "id": "everon_three_fronts",
+    "title": "Everon: Three Fronts",
+    "description": "Three independent factions compete for four sectors, with temporary bilateral coalitions and support-based progression.",
+    "mode": "three_faction_pvp",
+    "platforms": [
+      "PC",
+      "PS5",
+      "Xbox"
+    ],
+    "authoringLanguage": "en",
+    "engineImportable": false,
+    "previousVersion": "0.3",
+    "frameworkTarget": "v0.3.0-alpha.1",
+    "engineTarget": "Installed stable version; exact build to be verified"
+  },
+  "environment": {
+    "startTime": "09:00",
+    "weather": "clear",
+    "timeScale": 1,
+    "dynamicWeather": false,
+    "world": "stock Everon",
+    "playableArea": "full terrain; scoring restricted to listed sectors",
+    "boundary": "stock world boundaries",
+    "seed": 3404,
+    "worldResource": null,
+    "missionHeaderResource": null,
+    "subsceneResource": null,
+    "gameModeResource": null
+  },
+  "factions": {
+    "playable": [
+      "EDF",
+      "US",
+      "RU"
+    ],
+    "initialRelations": "all distinct factions mutually hostile",
+    "neutralFaction": null,
+    "identification": "distinct uniforms, faction marker labels; verify colors and faction keys",
+    "groups": {
+      "infantry": 4,
+      "vehicleCrew": 2
+    },
+    "switching": "only before first spawn or next round; reconnect restores assigned faction",
+    "coalitionRelationshipAdapterRequired": true,
+    "actualFactionKeys": {
+      "EDF": null,
+      "US": null,
+      "RU": null
+    }
+  },
+  "spawn": {
+    "hqOnly": true,
+    "respawnSeconds": 20,
+    "tickets": null,
+    "spawnProtectionSeconds": 10,
+    "blockedSpawnPolicy": "choose verified alternate pad or delay; never spawn inside geometry",
+    "reconnect": "restore faction and remaining cooldown; no duplicate pawn",
+    "lateJoin": "receive authoritative round, factions, scores, sector, coalition, construction and vehicle state before spawn",
+    "spectator": "disabled during live match"
+  },
+  "inventory": {
+    "mode": "fixed_role_kits",
+    "reissue": "replace previously issued kit, do not duplicate",
+    "supplyCost": 0,
+    "rankLocks": false,
+    "roleTools": {
+      "Squad Lead": [
+        "radio",
+        "navigation equipment"
+      ],
+      "Medic": [
+        "medical kit",
+        "bandages"
+      ],
+      "Engineer": [
+        "shovel",
+        "repair tool if verified"
+      ],
+      "Rifleman / Driver": [
+        "standard rifle kit"
+      ],
+      "Crew Commander / Gunner": [
+        "crew kit",
+        "radio"
+      ],
+      "Crew Driver": [
+        "crew kit"
+      ]
+    },
+    "ammoPolicy": "compatible ammunition only; verify installed RHS build",
+    "loot": "normal gameplay; anti-duplication required",
+    "inventoryCapacity": "vanilla",
+    "assetBindings": null
+  },
+  "vehicles": {
+    "profiles": {
+      "infantry": [
+        "utility_transport"
+      ],
+      "armor": [
+        "utility_transport",
+        "ifv",
+        "mbt"
+      ]
+    },
+    "default": "infantry_until_binding_validation",
+    "target": "armor",
+    "allFactionGate": true,
+    "missingBinding": "disable affected class globally and block full armor release",
+    "slotOwner": "assigned faction",
+    "replacementTrigger": "destruction or confirmed abandoned cleanup",
+    "abandonedCleanupSeconds": 600,
+    "destroyedCleanupSeconds": 180,
+    "occupiedCleanup": false,
+    "cleanupNearPlayers": false,
+    "vehicleServices": "own HQ only",
+    "supplyCost": 0,
+    "aircraft": false,
+    "boats": false,
+    "artillery": false,
+    "bindings": {
+      "utility_transport": null,
+      "ifv": null,
+      "mbt": null
+    },
+    "balance": "same verified variant for all factions"
+  },
+  "logistics": {
+    "enabled": false,
+    "supplyProduction": false,
+    "deliveryTasks": false,
+    "supplyLines": false,
+    "radioRelayGates": false,
+    "vehicleSpawnCost": 0,
+    "respawnCost": 0,
+    "arsenalCost": 0,
+    "constructionCost": 0,
+    "serviceCost": 0,
+    "cooldownsRemain": true
+  },
+  "medical": {
+    "system": "vanilla unless verified optional adapter enabled",
+    "aceEnabled": false,
+    "unconsciousness": true,
+    "revive": true,
+    "playerTreatment": true,
+    "aidStation": "own faction only; no XP",
+    "eligibleHealing": "one rewarded treatment or revive per casualty episode; no self treatment; no friendly-fire farming",
+    "casualtyEpisodeId": "server authoritative",
+    "evacuation": "manual transport if supported"
+  },
+  "communication": {
+    "localVoice": true,
+    "groupRadio": true,
+    "factionRadio": true,
+    "commandRadio": "if verified",
+    "textChat": true,
+    "radioRange": "vanilla",
+    "radioRelayGates": false,
+    "coalitionRadio": "disabled initially",
+    "coalitionMarkers": "public sector status only",
+    "liveTracking": false
+  },
+  "tasks": {
+    "primary": "hold sectors until match timer expires",
+    "objectiveIds": [
+      "montignac",
+      "gravette",
+      "entre_deux",
+      "figari"
+    ],
+    "secondaryTasks": false,
+    "randomEvents": false,
+    "taskLifecycle": [
+      "inactive",
+      "active",
+      "contested",
+      "owned",
+      "round_complete"
+    ],
+    "notifications": [
+      "sector ownership change",
+      "contested sector",
+      "coalition vote",
+      "coalition expiry",
+      "round result"
+    ],
+    "triggerAuthority": "server"
+  },
+  "rules": {
+    "firstPersonOnly": true,
+    "thirdPerson": false,
+    "nameTags": "own squad only if engine supports",
+    "friendlyFire": "vanilla damage; never award XP for deliberate allied damage",
+    "teamkillHandling": "log and moderator review; no automatic ban in baseline",
+    "ballistics": "engine default",
+    "injuryEffects": "engine default",
+    "backpackRelief": "existing movement settings",
+    "civilianSystem": false,
+    "prisoners": false,
+    "minesAndExplosives": "only if part of verified kit; no new assets requested",
+    "outOfScope": [
+      "air support",
+      "artillery",
+      "dynamic front line",
+      "persistent campaign"
+    ]
+  },
+  "ui": {
+    "language": "English",
+    "controllerFirst": true,
+    "menus": [
+      "briefing",
+      "faction selection",
+      "role selection",
+      "respawn",
+      "scoreboard",
+      "sector status",
+      "coalition ballot",
+      "rank progress",
+      "round result"
+    ],
+    "notifications": "controller-readable; avoid reliance on text chat",
+    "publicMarkerCount": 7,
+    "accessibility": "text labels in addition to colors; focus navigation and safe-area checks"
+  },
+  "admin": {
+    "gameMaster": "optional admin-only",
+    "rcon": "dedicated server configuration; verify access",
+    "roles": [
+      "administrator",
+      "moderator",
+      "player"
+    ],
+    "logs": [
+      "round transitions",
+      "capture",
+      "coalition",
+      "XP",
+      "vehicle spawns",
+      "teamkill",
+      "errors"
+    ],
+    "playerIdentity": "stable server identity; no public IDs",
+    "adminActions": [
+      "kick",
+      "ban",
+      "round reset",
+      "diagnostics"
+    ],
+    "adminActionsAffectingScore": "logged; excluded from competitive results"
+  },
+  "network": {
+    "authority": "server",
+    "clientRequests": [
+      "join faction",
+      "select kit",
+      "request spawn",
+      "build",
+      "vote",
+      "service"
+    ],
+    "validate": [
+      "identity",
+      "faction",
+      "permission",
+      "distance where applicable",
+      "cooldown",
+      "round ID",
+      "object state"
+    ],
+    "requestReplayProtection": true,
+    "replicatedState": [
+      "round",
+      "clock",
+      "scores",
+      "factions",
+      "sectors",
+      "coalition",
+      "ballots aggregate",
+      "rank",
+      "construction",
+      "vehicle slots",
+      "map markers"
+    ],
+    "joinInProgressSnapshot": true,
+    "lateJoinConsistencyRequired": true,
+    "crossplayTarget": true,
+    "dedicatedServerRequired": true
+  },
+  "persistence": {
+    "enabled": false,
+    "roundStateOnly": true,
+    "reconnectWithinRound": true,
+    "serverRestart": "new round; no campaign recovery",
+    "reset": [
+      "score",
+      "sector owner",
+      "coalition",
+      "ballots",
+      "rank",
+      "build slots",
+      "vehicle pool",
+      "cooldowns"
+    ],
+    "logRetention": "server configuration",
+    "futureSaveSchema": null
+  },
+  "performance": {
+    "maxPlayers": 18,
+    "maxActiveVehicles": 12,
+    "maxActiveGuards": 12,
+    "maxBuiltObjects": 8,
+    "baselineAI": 0,
+    "cleanupIntervalSeconds": 60,
+    "doNotCleanupOccupiedOrNearPlayers": true,
+    "replication": "event driven; no unnecessary per-frame broadcasts",
+    "monitor": [
+      "server FPS",
+      "CPU",
+      "RAM",
+      "network traffic",
+      "script errors",
+      "entity counts"
+    ],
+    "loadTestPlayers": 18,
+    "minimumSustainedTestMinutes": 45,
+    "provisionalServerFpsTarget": 30,
+    "targetIsNotMeasured": true
+  },
+  "dependencies": {
+    "required": [
+      {
+        "name": "RHS Status Quo",
+        "workshopId": "595F2BF2F44836FB",
+        "version": null,
+        "transitiveDependencies": null
+      }
+    ],
+    "optional": [],
+    "aceRequired": false,
+    "resolveInInstalledWorkbench": true,
+    "noGuessedResourceGUIDs": true,
+    "frameworkCoreVanillaOnly": true,
+    "requiredBindings": [
+      "world",
+      "mission header",
+      "game mode",
+      "factions",
+      "kits",
+      "HQ and sector transforms",
+      "facility prefabs",
+      "vehicle variants",
+      "navmesh",
+      "build surfaces",
+      "UI and marker adapters"
+    ]
+  },
+  "technical": {
+    "format": "authoring data, not ScenarioSpec v1 or engine resource",
+    "workbenchImportable": false,
+    "expectedOutputs": [
+      "project",
+      "world subscene",
+      "mission header",
+      "game mode prefab and components",
+      "configuration",
+      "scripts",
+      "UI layouts",
+      "server config"
+    ],
+    "engineArtifacts": null,
+    "scenarioSpecV1Limitation": "single primary player faction and no implemented three-faction coalition/score adapter; do not silently flatten",
+    "adapterModules": [
+      "factions",
+      "capture",
+      "diplomacy",
+      "spawn",
+      "construction",
+      "movement",
+      "progression",
+      "map",
+      "vehicles",
+      "network",
+      "UI"
+    ],
+    "generationGate": "fail closed until adapters and exact assets are resolved"
+  },
+  "validation": {
+    "status": "authoring_only",
+    "checks": [
+      "unique HQ and sector IDs",
+      "three distinct factions",
+      "18 slots / 6 each",
+      "supply-off independent services",
+      "four neutral sectors",
+      "vehicle gates symmetric",
+      "AI guard counts consistent",
+      "no XP for kills",
+      "coalition vote rules",
+      "roof and backpack safeguards",
+      "public marker count",
+      "round reset",
+      "no unresolved resource presented as verified"
+    ],
+    "engineGates": [
+      "resolve resources and version",
+      "verify terrain and transforms",
+      "compile scripts",
+      "load world and mission",
+      "3-client scoring smoke test",
+      "6-client vote and XP tests",
+      "18-player full-round load test",
+      "RHS infantry and armor profiles",
+      "optional AI hostility test",
+      "PS5 and Xbox controller/crossplay test"
+    ],
+    "roadTiming": {
+      "runsPerFaction": 3,
+      "centralSectorMaxSlowestToFastestMedianRatio": 1.2
+    },
+    "engineTestsRun": false,
+    "releaseReady": false
+  },
+  "checklistCoverage": {
+    "world": "scenario/environment",
+    "factions": "factions/coalition",
+    "infrastructure": "hqs/hqDefaults/sectors",
+    "spawn": "spawn",
+    "inventory": "inventory/kits",
+    "vehicles": "vehicles/vehiclePoolPerFaction",
+    "ai": "ai",
+    "capture": "sectorDefaults/match",
+    "construction": "construction",
+    "logistics": "logistics",
+    "medical": "medical",
+    "progression": "rank",
+    "communications": "communication/mapMarkers",
+    "tasks": "tasks",
+    "rules": "rules/movement",
+    "ui": "ui",
+    "admin": "admin",
+    "network": "network",
+    "persistence": "persistence",
+    "performance": "performance",
+    "dependencies": "dependencies",
+    "technical": "technical",
+    "quality": "validation"
+  },
+  "designDecisions": [
+    "Baseline remains small competitive PvP; full armor profile is target, not verified.",
+    "No new geographic anchors or fabricated prefab GUIDs.",
+    "Clear weather, 09:00, first-person and no persistence are proposed test defaults.",
+    "Contested sectors continue scoring for current owner; claimant departure or change resets progress.",
+    "Four optional guards per faction are two groups of two; this reconciles the previous inconsistent composition array.",
+    "No new XP sources, supply gates, aircraft, boats, artillery, ACE requirement or campaign persistence."
+  ]
+}
