@@ -2,7 +2,18 @@
 
 AI-assisted cloud development environment for Arma Reforger, using the original Enfusion Workbench, automated script validation and optional MCP integration.
 
-**Status: v0.1.0 bootstrap (experimental).** Eight local Python unit tests passed using synthetic logs. Native Workbench compilation, Windows cloud deployment and MCP integration have not yet been validated. No cloud resources have been provisioned.
+**Experimental integration branch.** The offline authoring cycle and an opt-in Windows test runner are implemented here. Native compilation, live Hermes, game behaviour and multiplayer still need host evidence. See [the closed cycle guide](docs/CLOSED_CYCLE.md), [legal review](LEGAL.md) and [contribution rules](CONTRIBUTING.md).
+
+## Start with the two-objective control
+
+From a reviewed checkout, in Windows Command Prompt:
+
+```bat
+Test-TMWF.cmd setup
+Test-TMWF.cmd offline
+```
+
+Setup installs the validator in a local virtual environment and runs the offline control once. On an authorized, isolated Steam PC, after reviewing the guide and closing the game and Workbench, run `Test-TMWF.cmd smoke` for the native control. It does not need Hermes, a paid API or a volunteer's account details. Reports are local under `runs/`. Never submit that directory.
 
 ## Quick start
 
@@ -47,12 +58,13 @@ Generate an offline advisory prompt from an existing compiler JSON report with `
 - [ ] Calibrate log detection and profile/dependency handling
 - [ ] Compare CPU/WARP and GPU cost, performance and reliability
 - [ ] Validate MCP connectivity and pin versions
-- [ ] Implement a bounded AI repair loop and review workflow
+- [x] Implement bounded ScenarioSpec retries, point selection and pre-approved compiler corrections in disposable copies
+- [ ] Verify repairs with a real provider and Workbench
 - [ ] Validate TMWF Framework compilation and runtime behavior
 
 ## Agent safety
 
-The proposed agent may read project files, make small patches in an isolated working copy and run up to three repair iterations. Stop on dependency conflicts, ambiguous tool results or unconfirmed validation. Return diffs, logs and reports for review. No automatic publishing, credential changes or cloud purchases. These are design requirements, not an implemented autonomous agent.
+The cycle permits at most three corrections in total. The model may return a ScenarioSpec or select symbolic points. Only locally reviewed and hash-approved compiler corrections can modify a copied script. No automatic publishing, credential changes or cloud purchases. Review the local changes and test evidence before acceptance.
 
 ## References
 
