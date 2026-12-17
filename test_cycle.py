@@ -143,7 +143,7 @@ class CycleTests(unittest.TestCase):
             seen.append(plan.to_text())
             if len(seen) == 1:
                 return "placement:" + self.spec["objectives"][0]["id"]
-            return None
+            return "pass"
 
         def pick(prompt):
             self.assertNotIn("Synthetic.ent", prompt)

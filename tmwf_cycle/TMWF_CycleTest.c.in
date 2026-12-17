@@ -1,0 +1,111 @@
+// Test-only. Materialized under the isolated addon, never in the release tree.
+[BaseContainerProps(category: "Autotest")]
+class TMWF_CycleSuite_@RUN@ : SCR_AutotestSuiteBase
+{
+@WORLD@
+}
+
+[Test(suite: "TMWF_CycleSuite_@RUN@", timeoutS: 90)]
+class TMWF_CycleCase_@RUN@ : SCR_AutotestCaseBase
+{
+    protected ref TMWF_ServiceRegistry m_Registry;
+    protected ref TMWF_FrameworkContext m_Context;
+
+    [Step(EStage.Main)]
+    void Execute_Acceptance()
+    {
+        m_Registry = new TMWF_ServiceRegistry();
+        m_Context = new TMWF_FrameworkContext(m_Registry);
+        string outcome = CheckPlan();
+        m_Registry.Clear();
+        m_Context = null;
+        m_Registry = null;
+
+        FileHandle receipt = FileIO.OpenFile("$profile:tmwf_@RUN@.result", FileMode.WRITE);
+        if (!receipt)
+        {
+            SetResult(SCR_AutotestResult.AsFailure("No isolated receipt"));
+            return;
+        }
+        receipt.WriteLine("@RUN@|@HASH@|" + outcome + "|" + GetGame().GetBuildVersion());
+        receipt.Close();
+        Print("TMWF_CYCLE_@RUN@ " + outcome);
+        if (outcome != "pass")
+        {
+            SetResult(SCR_AutotestResult.AsFailure(outcome));
+            return;
+        }
+        SetResult(SCR_AutotestResult.AsSuccess());
+    }
+
+    protected bool StartServices()
+    {
+        if (!m_Registry.Register(new TMWF_EventService())) return false;
+        if (!m_Registry.Register(new TMWF_ConfigService())) return false;
+        if (!m_Registry.Register(new TMWF_MapService())) return false;
+        if (!m_Registry.Register(new TMWF_FactionService())) return false;
+        if (!m_Registry.Register(new TMWF_RoleService())) return false;
+        if (!m_Registry.Register(new TMWF_ObjectiveService())) return false;
+        if (!m_Registry.Register(new TMWF_AIService())) return false;
+        if (!m_Registry.Register(new TMWF_DirectorService())) return false;
+        if (!m_Registry.Register(new TMWF_ScenarioRuntimeService())) return false;
+        return m_Registry.InitializeAll(m_Context);
+    }
+
+    protected string CheckPlan()
+    {
+        if (!GetGame().GetWorld()) return "world";
+        if (Replication.IsRunning() && !Replication.IsServer()) return "authority";
+        if (!StartServices()) return "services";
+        TMWF_ScenarioRuntimeService service = m_Context.GetScenarioRuntimeService();
+        TMWF_ObjectiveService objectives = m_Context.GetObjectiveService();
+        if (!service || !objectives) return "registry";
+        if (m_Context.GetConfig().m_bSpawnResolvedPromptEntities) return "unsafe_defaults";
+
+        string path = "$profile:TMWF/Scenarios/current.tmwfplan";
+        string reason;
+        TMWF_ScenarioPlan plan;
+        if (!TMWF_ScenarioPlanParser.Load(path, plan, reason)) return "parse";
+        if (plan.Count() != @DIRECTIVES@) return "directive_count";
+        if (!service.LoadAndApply(path, reason) || !service.IsApplied()) return "apply";
+        if (service.GetScenarioId() != "@SCENARIO@") return "scenario";
+        if (service.GetScenarioMapId() != "@MAP@") return "map";
+        int spawned = 0;
+        foreach (TMWF_ScenarioDirective row : plan.GetDirectives())
+        {
+            if (row.GetType() == "UNRESOLVED_ASSET" || row.GetType() == "ASSET")
+                return "unresolved";
+            if (row.GetType() == "REQUIRES")
+            {
+                TMWF_Objective locked = objectives.GetObjective(row.GetField(0));
+                if (!locked || locked.GetState() != TMWF_EObjectiveState.LOCKED)
+                    return "premature_unlock";
+                if (!locked.GetPrerequisites().Contains(row.GetField(1))) return "dependency";
+            }
+            if (row.GetType() == "OBJECTIVE_LOCATION" && !service.GetObjectiveBinding(row.GetField(0)))
+                return "binding";
+            if (row.GetType() != "ENTITY") continue;
+            if (row.GetFieldCount() != 6) return "entity_fields";
+            ResourceName prefab = row.GetField(1);
+            vector position = TMWF_ScenarioPlanParser.ParseVector(row.GetField(2));
+            vector angles = TMWF_ScenarioPlanParser.ParseVector(row.GetField(3));
+            IEntity entity = TMWF_ScenarioEntitySpawner.Spawn(row.GetField(0), prefab, position, angles, reason);
+            if (!entity) return "spawn";
+            float distance = vector.Distance(entity.GetOrigin(), position);
+            SCR_EntityHelper.DeleteEntityAndChildren(entity);
+            if (distance > 2.0) return "placement:" + row.GetField(5);
+            spawned++;
+        }
+        if (spawned != @ENTITIES@) return "entity_count";
+
+        ref array<string> sequence = { @ORDER@ };
+        foreach (string id : sequence)
+        {
+            if (!objectives.Activate(id)) return "activate";
+            if (!objectives.Complete(id)) return "complete";
+            if (objectives.GetObjective(id).GetState() != TMWF_EObjectiveState.COMPLETED)
+                return "state";
+        }
+        return "pass";
+    }
+}

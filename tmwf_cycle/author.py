@@ -187,10 +187,15 @@ def cycle(spec, index, folder, report, agent=None, native=None, logic=False, lim
             if not native:
                 return "offline_pass"
             state["engine"] = "started"
-            failure = native(attempt, current, index, plan, state)
-            if failure is None:
+            try:
+                failure = native(attempt, current, index, plan, state)
+            except Exception:
+                state.update(engine="unconfirmed", result="blocked")
+                raise
+            if failure == "pass":
                 state.update(result="native_smoke_pass", engine="smoke_pass")
                 return "native_smoke_pass"
+            require(isinstance(failure, str), "unconfirmed_native_result")
             state.update(engine="failed", result=failure)
             require(failure.startswith("placement:"), "native_failure")
             slot = "objective." + failure.split(":", 1)[1]
