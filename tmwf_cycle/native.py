@@ -22,6 +22,21 @@ ERROR = re.compile(r"\b(?:SCRIPT|ENGINE|RESOURCE|INIT|WORLD|ADDON|PLATFORM|TEST)
                    r"|fatal error|unhandled exception|script validation failed|cannot compile", re.I)
 
 
+def installed(common):
+    """Only conventional Steam paths. No registry queries, downloads or broad disk search."""
+    require(os.name == "nt", "windows_host_required")
+    root = Path(common).resolve()
+    tools = root / "Arma Reforger Tools"
+    game = root / "Arma Reforger"
+    workbenches = [folder / "ArmaReforgerWorkbenchSteamDiag.exe"
+                   for folder in (tools, tools / "Workbench")]
+    games = [game / name for name in ("ArmaReforgerSteamDiag.exe", "ArmaReforgerSteam.exe")]
+    wb = [path for path in workbenches if path.is_file()]
+    available = [path for path in games if path.is_file()]
+    require(len(wb) == 1 and available, "provide_explicit_native_paths")
+    return wb[0], available[0]
+
+
 def render(run, spec, index, plan):
     require(re.fullmatch(r"[a-f0-9]{32}", run), "run_token")
     world = ""

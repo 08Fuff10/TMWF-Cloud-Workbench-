@@ -40,15 +40,44 @@ def validate(spec):
     return candidate
 
 
-def generate(text, is_request, agent=None):
+def generate(text, is_request):
     if is_request:
-        if agent:
-            text = agent(prepare(text))
-        else:
-            spec = compile_prompt(text, FRAMEWORK / "Authoring/templates")
-            spec["authoring"].pop("generatedAtUtc", None)
-            return validate(spec)
+        spec = compile_prompt(text, FRAMEWORK / "Authoring/templates")
+        spec["authoring"].pop("generatedAtUtc", None)
+        return validate(spec)
     return validate(decode_candidate(text))
+
+
+def request_with_feedback(text, agent, report, budget):
+    """Only retry an opted-in *new* generation, never silently change a supplied spec."""
+    require(type(budget) is int and 0 <= budget <= 3, "repair_limit")
+    prompt = prepare(text)
+    report["generation"] = []
+    feedback = ""
+    for number in range(budget + 1):
+        output = agent(prompt + feedback)
+        record = {"try": number, "candidate_sha256": digest(output)}
+        require(not any(previous["candidate_sha256"] == record["candidate_sha256"]
+                        for previous in report["generation"]), "repeated_generation")
+        report["generation"].append(record)
+        try:
+            spec = decode_candidate(output)
+            validate_schema(spec)
+            issue = validate_spec(spec)
+            if not issue.ok:
+                record["result"] = "semantic_error"
+                feedback = ("\nPrevious response rejected. Check objective IDs, prerequisite cycles, "
+                            "player counts, difficulty and map. Return corrected JSON from the request.")
+                continue
+            spec = validate(spec)
+        except (ValueError, KeyError, TypeError, RecursionError, OverflowError):
+            record["result"] = "format_error"
+            feedback = ("\nPrevious response rejected. Return only valid ScenarioSpec v1 JSON, "
+                        "including a map and required objective. Never include coordinates or GUIDs.")
+            continue
+        record["result"] = "accepted"
+        return spec, budget - number
+    raise Stop("generation_limit")
 
 
 def locations(spec):
@@ -147,7 +176,7 @@ def offline_test(plan, spec):
 
 
 def cycle(spec, index, folder, report, agent=None, native=None, logic=False, limit=3):
-    """One initial attempt, then zero to three validated, isolated binding changes."""
+    """One initial attempt, then up to three validated binding or source corrections."""
     require(type(limit) is int and 0 <= limit <= 3, "repair_limit")
     original = validate(spec)
     if logic:
@@ -184,7 +213,8 @@ def cycle(spec, index, folder, report, agent=None, native=None, logic=False, lim
             offline_test(plan, current)
             write(attempt / "current.tmwfplan", plan.to_text())
             write(attempt / "scenario_framework.json", encode(build_scenario_framework_manifest(current)))
-            state.update(plan_sha256=digest(plan.to_text()), result="offline_pass", stats=plan.stats)
+            state.update(plan_sha256=digest(plan.to_text()), result="offline_pass", stats=plan.stats,
+                         pending_gameplay=[row[0] for row in plan.lines if row[0] in ("ENCOUNTER", "VICTORY")])
             if not native:
                 return "offline_pass"
             state["engine"] = "started"

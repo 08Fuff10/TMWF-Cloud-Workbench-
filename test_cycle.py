@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from tmwf_cycle.__main__ import SMOKE, main
-from tmwf_cycle.author import cycle, generate, validate
+from tmwf_cycle.author import cycle, generate, request_with_feedback, validate
 from tmwf_cycle.catalog import (Stop, check, dependencies, differences, digest, encode,
                                 from_exports, parse, read, write)
 
@@ -181,3 +181,42 @@ class CycleTests(unittest.TestCase):
             self.assertEqual(self.cli("run", "--request", self.root / "request", "--index", self.root / "index",
                                       "--out", out, "--native", "wb", "game", "--approve-index", "0"*64), 2)
         self.assertEqual(parse(read(out / "report.json"))["reason"], "index_review_required")
+
+    def test_hermes_retry_debits_shared_budget(self):
+        responses = iter(["bad format", encode(self.spec)])
+        prompts = []
+
+        def agent(prompt):
+            prompts.append(prompt)
+            return next(responses)
+
+        spec, remaining = request_with_feedback(SMOKE, agent, self.report, 1)
+        self.assertIn("Previous response rejected", prompts[1])
+        self.assertEqual(remaining, 0)
+        self.assertEqual(spec, self.spec)
+        with self.assertRaisesRegex(Stop, "repair_limit"):
+            cycle(spec, self.index, self.root, self.report, limit=remaining)
+
+    def test_repeat_and_three_repair_ceiling(self):
+        with self.assertRaisesRegex(Stop, "repeated_generation"):
+            request_with_feedback(SMOKE, lambda prompt: "same", self.report, 3)
+        responses = iter(["bad", "bad2", "bad3", "bad4"])
+        with self.assertRaisesRegex(Stop, "generation_limit"):
+            request_with_feedback(SMOKE, lambda prompt: next(responses), self.report, 3)
+        self.assertEqual(len(self.report["generation"]), 4)
+
+    def test_generated_candidate_to_ready_plan_using_simulated_provider(self):
+        write(self.root / "request", SMOKE)
+        write(self.root / "index", encode(self.index))
+        out = self.root / "output"
+        bad = copy.deepcopy(self.spec)
+        bad["players"]["min"] = bad["players"]["max"] + 1
+        with patch("tmwf_cycle.__main__.hermes", side_effect=[encode(bad), encode(self.spec)]) as agent:
+            code = self.cli("run", "--request", self.root / "request", "--index", self.root / "index",
+                            "--hermes", "tmwf", "local", "sample", "--out", out)
+            self.assertEqual(agent.call_count, 2)
+        self.assertEqual(code, 0)
+        report = parse(read(out / "report.json"))
+        self.assertEqual([x["result"] for x in report["generation"]], ["semantic_error", "accepted"])
+        self.assertEqual(report["status"], "offline_pass")
+        self.assertEqual(report["attempts"][-1]["engine"], "not_run")

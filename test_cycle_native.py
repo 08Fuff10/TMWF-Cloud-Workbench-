@@ -1,6 +1,10 @@
 """Host contract and real file staging, with simulated Workbench/game processes only."""
 from pathlib import Path
 import hashlib
+import os
+import shutil
+import sys
+import venv
 import subprocess
 import tempfile
 import unittest
@@ -12,7 +16,7 @@ from tmwf_cycle.catalog import Stop, digest, encode, read, write
 from tmwf_cycle import fixes
 from hermes_scenario import FRAMEWORK
 from tmwf_cycle.native import (Native, control, directories, evaluate_receipt,
-                               fingerprint, launch, render)
+                               fingerprint, installed, launch, render)
 from test_cycle import fixture
 
 
@@ -199,3 +203,30 @@ class HostContract(unittest.TestCase):
         with self.assertRaisesRegex(Stop, "fix_source_changed"):
             fixes.apply(self.root, rule)
         self.assertEqual(read(target), "x")
+
+    def test_steam_common_layout(self):
+        tools = self.root / "Arma Reforger Tools/Workbench"
+        game = self.root / "Arma Reforger"
+        tools.mkdir(parents=True)
+        game.mkdir()
+        wb = tools / "ArmaReforgerWorkbenchSteamDiag.exe"
+        diag = game / "ArmaReforgerSteamDiag.exe"
+        wb.touch()
+        diag.touch()
+        with patch("tmwf_cycle.native.os") as system:
+            system.name = "nt"
+            self.assertEqual(installed(self.root), (wb.resolve(), diag.resolve()))
+            (tools.parent / wb.name).touch()
+            with self.assertRaisesRegex(Stop, "provide_explicit_native_paths"):
+                installed(self.root)
+
+    @unittest.skipUnless(os.name == "nt", "Windows launcher")
+    def test_windows_launcher_offline(self):
+        repo = Path(__file__).resolve().parent
+        shutil.copyfile(repo / "Test-TMWF.cmd", self.root / "Test-TMWF.cmd")
+        venv.EnvBuilder(system_site_packages=True, with_pip=False).create(self.root / ".venv")
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(repo), *sys.path]))
+        result = subprocess.run(["cmd.exe", "/d", "/c", "Test-TMWF.cmd", "offline"],
+                                cwd=self.root, timeout=60, capture_output=True, env=env)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(b"offline_pass", result.stdout)

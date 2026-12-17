@@ -8,7 +8,7 @@ import uuid
 
 from hermes_scenario import MAX_BYTES
 from .fixes import load_fixes
-from .author import cycle, generate, hermes
+from .author import cycle, generate, hermes, request_with_feedback
 from .catalog import (Stop, check, differences, digest, encode, from_exports,
                       parse, read, require, write)
 
@@ -43,7 +43,9 @@ def arguments(argv):
         sub.add_argument("--approve-fixes", metavar="SHA256")
         sub.add_argument("--repairs", type=int, choices=range(4), default=3)
         sub.add_argument("--out", type=Path, help="New run directory only")
-        sub.add_argument("--native", nargs=2, type=Path, metavar=("WORKBENCH_EXE", "GAME_EXE"),
+        host = sub.add_mutually_exclusive_group()
+        host.add_argument("--steam-common", type=Path, help="Execute using the selected Steam common directory")
+        host.add_argument("--native", nargs=2, type=Path, metavar=("WORKBENCH_EXE", "GAME_EXE"),
                          help="Execute on this licensed Windows host in disposable profiles")
         sub.add_argument("--timeout", type=int, default=600, help="Seconds per native stage")
     return parser.parse_args(argv)
@@ -51,6 +53,10 @@ def arguments(argv):
 
 def execute(args, folder, report):
     logic = args.action == "smoke"
+    remaining = args.repairs
+    if args.steam_common:
+        from .native import installed
+        args.native = installed(args.steam_common)
     agent = index = native = rules = None
     if args.fixes or args.approve_fixes:
         require(args.fixes and args.approve_fixes and args.native, "fix_review_required")
@@ -66,12 +72,16 @@ def execute(args, folder, report):
         if args.hermes:
             def agent(prompt):
                 return hermes(args.hermes, prompt)
-        spec = generate(read(args.request or args.spec, MAX_BYTES), bool(args.request), agent)
+        text = read(args.request or args.spec, MAX_BYTES)
+        if args.request and agent:
+            spec, remaining = request_with_feedback(text, agent, report, remaining)
+        else:
+            spec = generate(text, bool(args.request))
     if args.native:
         from .native import Native
         native = Native(*args.native, args.timeout, getattr(args, "pack_dir", None), rules)
     return cycle(spec, index, folder, report, agent=agent, native=native, logic=logic,
-                 limit=getattr(args, "repairs", 3))
+                 limit=remaining)
 
 
 def main(argv=None):
@@ -96,7 +106,7 @@ def main(argv=None):
         target = args.out or Path("runs") / ("cycle-" + uuid.uuid4().hex)
         target.mkdir(parents=True, exist_ok=False)
         folder = target
-        report.update(native_requested=bool(args.native), hermes_requested=bool(getattr(args, "hermes", None)))
+        report.update(native_requested=bool(args.native or args.steam_common), hermes_requested=bool(getattr(args, "hermes", None)))
         report["status"] = execute(args, folder, report)
     except Stop as exc:
         report["reason"] = str(exc)
