@@ -10,6 +10,7 @@ import uuid
 import cloud_compile
 from hermes_scenario import FRAMEWORK
 
+from . import fixes
 from .author import order
 from .catalog import Stop, check, digest, read, require, symbol, write
 
@@ -126,7 +127,8 @@ def control(code, logs, broken_name=None):
 
 
 class Native:
-    def __init__(self, workbench, game, timeout, pack_dir=None):
+    def __init__(self, workbench, game, timeout, pack_dir=None, rules=None):
+        self.rules = rules or {}
         require(os.name == "nt", "windows_host_required")
         self.wb, self.game = workbench.resolve(), game.resolve()
         require(self.wb.name.lower() == "armareforgerworkbenchsteamdiag.exe" and self.wb.is_file(),
@@ -142,6 +144,9 @@ class Native:
         state.update(stages=[], run=token)
         addon = stage(attempt, token, spec, index, plan)
         project = addon / "addon.gproj"
+        for key in state["fixes"]:
+            require(key in self.rules, "unknown_fix")
+            state.setdefault("patched_files", {})[key] = fixes.apply(addon, self.rules[key])
         state["source_sha256"] = fingerprint(addon)
         roots = directories(addon, index, self.pack_dir)
         expected = digest(plan.to_text())
@@ -164,7 +169,12 @@ class Native:
         def compiler(folder):
             return cloud_compile.command(self.wb, project, folder, "PC", False)
 
-        control(*execute("compile", compiler))
+        code, logs = execute("compile", compiler)
+        rule = fixes.matching(self.rules, state["fixes"], code, logs)
+        if rule:
+            state["stages"][-1]["status"] = "compiler_diagnostic"
+            return "compiler:" + rule
+        control(code, logs)
         state["stages"][-1]["status"] = "pass"
         broken = addon / "Scripts/Game" / ("TMWF_Negative_" + token + ".c")
         write(broken, "class TMWF_Negative_" + token + " { int invalid = ; }\n")

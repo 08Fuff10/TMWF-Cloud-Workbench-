@@ -160,10 +160,11 @@ def cycle(spec, index, folder, report, agent=None, native=None, logic=False, lim
         report["index_sha256"] = digest(encode(index))
     report.update(scope="logic" if logic else "scenario", attempts=[], release_ready=False)
     excluded, bindings, seen = {}, {}, set()
+    fixes = []
     for number in range(limit + 1):
         attempt = folder / ("attempt-" + str(number))
         attempt.mkdir()
-        state = {"number": number, "bindings": dict(bindings), "engine": "not_run"}
+        state = {"number": number, "bindings": dict(bindings), "fixes": list(fixes), "engine": "not_run"}
         report["attempts"].append(state)
         current = deepcopy(original)
         for slot, _, loc in locations(current):
@@ -171,8 +172,8 @@ def cycle(spec, index, folder, report, agent=None, native=None, logic=False, lim
                 loc.update(mode="map_point", mapPoint=bindings[slot])
         current = validate(current)
         fingerprint = digest(encode(current))
-        require(fingerprint not in seen, "repeated_candidate")
-        seen.add(fingerprint)
+        require((fingerprint, tuple(fixes)) not in seen, "repeated_candidate")
+        seen.add((fingerprint, tuple(fixes)))
         state["spec_sha256"] = fingerprint
         write(attempt / "candidate.json", encode(current))
         options = {} if logic else choices(current, index, excluded)
@@ -197,6 +198,13 @@ def cycle(spec, index, folder, report, agent=None, native=None, logic=False, lim
                 return "native_smoke_pass"
             require(isinstance(failure, str), "unconfirmed_native_result")
             state.update(engine="failed", result=failure)
+            if failure.startswith("compiler:"):
+                key = symbol(failure.split(":", 1)[1])
+                require(number < limit, "repair_limit")
+                require(key not in fixes and key in native.rules, "unknown_or_repeated_fix")
+                write(attempt / "patch.json", encode({"approved_fix": key}))
+                fixes.append(key)
+                continue
             require(failure.startswith("placement:"), "native_failure")
             slot = "objective." + failure.split(":", 1)[1]
             require(slot in bindings, "fixed_location_failed")

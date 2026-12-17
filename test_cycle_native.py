@@ -1,5 +1,6 @@
 """Host contract and real file staging, with simulated Workbench/game processes only."""
 from pathlib import Path
+import hashlib
 import subprocess
 import tempfile
 import unittest
@@ -7,7 +8,9 @@ from unittest.mock import patch
 
 from tmwf_cycle.__main__ import SMOKE
 from tmwf_cycle.author import cycle, generate
-from tmwf_cycle.catalog import Stop, digest, read, write
+from tmwf_cycle.catalog import Stop, digest, encode, read, write
+from tmwf_cycle import fixes
+from hermes_scenario import FRAMEWORK
 from tmwf_cycle.native import (Native, control, directories, evaluate_receipt,
                                fingerprint, launch, render)
 from test_cycle import fixture
@@ -22,6 +25,7 @@ class HostContract(unittest.TestCase):
         self.report = {}
         # Instantiate the real command builder without running its Windows host precondition.
         self.runner = object.__new__(Native)
+        self.runner.rules = {}
         self.runner.game = self.root / "ArmaReforgerSteamDiag.exe"
         self.runner.wb = self.root / "ArmaReforgerWorkbenchSteamDiag.exe"
         self.runner.timeout, self.runner.pack_dir = 5, None
@@ -148,3 +152,50 @@ class HostContract(unittest.TestCase):
             with self.assertRaisesRegex(Stop, "stage_timeout"):
                 launch(["synthetic"], self.root, self.root, 5, state)
         self.assertEqual(state["stages"][0]["status"], "timeout")
+
+    def test_exact_correction_then_full_retest_on_fresh_copy(self):
+        rel = "Scripts/Game/TMWF/Scenario/TMWF_ScenarioPlan.c"
+        source = (FRAMEWORK / rel).read_bytes()
+        rule = {"id": "test_only", "file": rel, "diagnostic": "test diagnostic",
+                "before_sha256": hashlib.sha256(source).hexdigest(),
+                "old": "class TMWF_ScenarioPlan", "new": "/* test */ class TMWF_ScenarioPlan"}
+        path = self.root / "fixes.json"
+        write(path, encode([rule]))
+        with self.assertRaisesRegex(Stop, "fix_review_required"):
+            fixes.load_fixes(path, "0" * 64)
+        self.runner.rules, _ = fixes.load_fixes(path, digest(encode([rule])))
+
+        def compiler_diagnostic(args, cwd, folder, timeout, state):
+            if folder.parent.name == "attempt-0":
+                state["stages"].append({"stage": folder.name})
+                return -1, "SCRIPT (E): " + rel + "(1): test diagnostic"
+            return self.simulate(args, cwd, folder, timeout, state)
+
+        with patch("tmwf_cycle.native.launch", side_effect=compiler_diagnostic) as mock:
+            self.assertEqual(cycle(self.spec, None, self.root, self.report,
+                                   native=self.runner, logic=True), "native_smoke_pass")
+            self.assertEqual(mock.call_count, 6)
+        self.assertEqual((FRAMEWORK / rel).read_bytes(), source)
+        self.assertEqual((self.root / "attempt-0/addons/TMWFFramework" / rel).read_bytes(), source)
+        self.assertIn(b"/* test */", (self.root / "attempt-1/addons/TMWFFramework" / rel).read_bytes())
+        self.assertEqual(self.report["attempts"][1]["fixes"], ["test_only"])
+
+    def test_unmatched_stale_and_ambiguous_fixes_block(self):
+        rel = "Scripts/Game/TMWF/Scenario/TMWF_ScenarioPlan.c"
+        rule = {"id": "patch", "file": rel, "diagnostic": "test diagnostic",
+                "before_sha256": "0"*64, "old": "x", "new": "y"}
+        line = "SCRIPT (E): " + rel + "(1): test diagnostic"
+        self.assertIsNone(fixes.matching({"patch": rule}, [], 1, line))
+        self.assertIsNone(fixes.matching({"patch": rule}, [], -1, "SCRIPT (E): other"))
+        with self.assertRaisesRegex(Stop, "ambiguous_compiler_fix"):
+            fixes.matching({"patch": rule, "another": rule}, [], -1, line)
+        with self.assertRaisesRegex(Stop, "repeated_compiler_fix"):
+            fixes.matching({"patch": rule}, ["patch"], -1, line)
+        with self.assertRaisesRegex(Stop, "fix_identity"):
+            fixes.apply(self.root, dict(rule, file="../original.c"))
+        target = self.root / rel
+        target.parent.mkdir(parents=True)
+        write(target, "x")
+        with self.assertRaisesRegex(Stop, "fix_source_changed"):
+            fixes.apply(self.root, rule)
+        self.assertEqual(read(target), "x")
