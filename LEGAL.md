@@ -31,7 +31,9 @@ Status: maintainer policy, 2026-12-14. This is a conservative project rule, not 
 
 ## Official references
 - Workbench NET API: https://community.bistudio.com/wikidata/external-data/arma-reforger/EnfusionScriptAPIPublic/Page_NetApi.html
-- Tools EULA: https://store.steampowered.com/eula/1890880_eula_0
+- Stable Tools EULA: https://store.steampowered.com/eula/1874910_eula_1
+- Experimental Tools EULA: https://store.steampowered.com/eula/1890880_eula_0
+- Reference correction checked 2026-12-17: the publisher FAQ distinguishes game, Tools and Workshop terms. This correction is not approval of any automation or remote workflow. The first prospective host test is limited to documented local NET API status and script validation on a consenting collaborator's licensed PC.
 - Game EULA: https://reforger.armaplatform.com/eula
 - Workshop terms: https://reforger.armaplatform.com/workshop-terms
 - EULA FAQ: https://reforger.armaplatform.com/news/eula-faq
