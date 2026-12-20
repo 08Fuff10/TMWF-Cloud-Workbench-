@@ -13,4 +13,15 @@ Initial inventory, 2026-12-14. Not a complete software bill of materials, copyri
 | RHS Status Quo | Intended optional scenario dependency in PR #4; exact version, terms and assets not yet verified | No redistribution permission asserted; verify actual Workshop listing and terms |
 | Steam / Proton, Python, Node.js, CI actions and transitive libraries | External runtime/build dependencies where applicable | Verify exact versions, terms and any bundled license obligations before distribution |
 
+## Optional Hermes wheel provenance (20 December 2026)
+
+[PyPI's publishing attestations](https://pypi.org/project/rpds-py/0.30.0/#files) associate the two inspected `rpds-py` 0.30.0 CPython 3.10 x86-64 wheels with upstream commit `c38c9795cc6a1b4d95bd1863e7164f889a638adf` and [publishing run 19804221287](https://github.com/crate-py/rpds/actions/runs/19804221287/attempts/1). An earlier inspection independently matched both archive digests against PyPI and found the package LICENSE member in each, without installing them.
+
+| Artifact target | SHA-256 |
+| --- | --- |
+| CPython 3.10 x86-64 manylinux 2.17/2014 | `0c0e95f6819a19965ff420f65578bacb0b00f251fefe2c8b23347c37174271f3` |
+| CPython 3.10 Windows AMD64 | `1726859cd0de969f88dc8673bdd954185b9104e05806be64bcd87badbe313169` |
+
+The pinned [Cargo manifest](https://github.com/crate-py/rpds/blob/c38c9795cc6a1b4d95bd1863e7164f889a638adf/Cargo.toml) and [lockfile](https://github.com/crate-py/rpds/blob/c38c9795cc6a1b4d95bd1863e7164f889a638adf/Cargo.lock) are source inventory, not a per-wheel bill of materials. Selected source entries: [rpds 1.2.0](https://docs.rs/crate/rpds/1.2.0/source/Cargo.toml) (MIT), [archery 1.2.2](https://github.com/orium/archery/blob/v1.2.2/Cargo.toml) (MIT), [PyO3 0.27.2](https://docs.rs/crate/pyo3/0.27.2/source/Cargo.toml) and [triomphe 0.1.15](https://docs.rs/crate/triomphe/0.1.15/source/Cargo.toml) (both MIT OR Apache-2.0). The [publishing workflow](https://github.com/crate-py/rpds/blob/c38c9795cc6a1b4d95bd1863e7164f889a638adf/.github/workflows/CI.yml) does not explicitly pass `--locked` in the relevant maturin arguments. Actual target-specific inclusion, license choices and required notices remain open. Keep optional upstream installation separate from bundling. This evidence does not clear the separate root release ZIP for redistribution.
+
 If third-party code is actually copied or packaged, include its full required notices and license text alongside it, document file-level origin and modifications, and resolve compatibility before merge. Links alone are not sufficient for redistributed MIT code. Do not import proprietary content merely because an upstream repository labels its own code MIT. Maintain a complete dependency and asset inventory before release.
