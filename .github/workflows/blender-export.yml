@@ -39,3 +39,5 @@ jobs:
           path: FBX_Ready/*.fbx
           if-no-files-found: error
           retention-days: 14
+
+# Trigger initial FBX export on main after PR #10 merge.
