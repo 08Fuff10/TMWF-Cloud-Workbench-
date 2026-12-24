@@ -18,8 +18,9 @@ jobs:
       - name: Install Blender from Ubuntu repository
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-numpy
           blender --version
+          blender --background --python-expr "import numpy; print('numpy', numpy.__version__)"
       - name: Verify source files
         run: |
           test -f Models/MEY_Interceptor_LOD0_photo_guided.glb
@@ -28,7 +29,9 @@ jobs:
           test -f Models/TMWF_Interceptor_magazine_LOD0.obj
           test -f Models/TMWF_Interceptor_bolts_LOD0.obj
       - name: Export five FBX files
-        run: blender --background --python Tools/prepare_enfusion_fbx.py -- "$GITHUB_WORKSPACE"
+        run: |
+          set -euo pipefail
+          blender --background --python Tools/prepare_enfusion_fbx.py -- "$GITHUB_WORKSPACE"
       - name: Verify exported FBX files
         run: |
           python3 Tools/check_fbx_exports.py
