@@ -1,0 +1,41 @@
+name: Blender FBX Export - MEY Interceptor
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Models/**'
+      - 'Tools/prepare_enfusion_fbx.py'
+      - '.github/workflows/blender-export.yml'
+permissions:
+  contents: read
+jobs:
+  export-fbx:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+      - name: Install Blender from Ubuntu repository
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+          blender --version
+      - name: Verify source files
+        run: |
+          test -f Models/MEY_Interceptor_LOD0_photo_guided.glb
+          test -f Models/MEY_Interceptor_LOD1.glb
+          test -f Models/MEY_Interceptor_LOD2.glb
+          test -f Models/TMWF_Interceptor_magazine_LOD0.obj
+          test -f Models/TMWF_Interceptor_bolts_LOD0.obj
+      - name: Export five FBX files
+        run: blender --background --python Tools/prepare_enfusion_fbx.py -- "$GITHUB_WORKSPACE"
+      - name: Verify exported FBX files
+        run: |
+          python3 Tools/check_fbx_exports.py
+      - name: Upload FBX files
+        uses: actions/upload-artifact@v4
+        with:
+          name: MEY-Interceptor-FBX-Ready
+          path: FBX_Ready/*.fbx
+          if-no-files-found: error
+          retention-days: 14
