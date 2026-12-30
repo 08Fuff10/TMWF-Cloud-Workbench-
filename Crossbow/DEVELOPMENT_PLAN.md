@@ -1,4 +1,8 @@
-# Visual asset development and review
+# TMWF Crossbow RapidCycle — visual asset development and review
+
+## Project identity
+
+The approved working name is TMWF Crossbow RapidCycle, with project identifier `TMWF_Crossbow_RapidCycle`. The existing visual review branch retains the historical source paths for traceability. Use the fictional name for new documentation; the project must have independently authorized visual resources before release. See [project identity](project.json).
 
 ## Scope and baseline
 

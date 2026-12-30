@@ -1,4 +1,4 @@
-# Verification record
+# TMWF Crossbow RapidCycle — verification record
 
 Baseline: `433ce448413e279bc139e9adcd13d4743f9844f5` (Crossbow).
 
@@ -12,7 +12,8 @@ Baseline: `433ce448413e279bc139e9adcd13d4743f9844f5` (Crossbow).
 | Baseline bootstrap workflow | Passed historically | [GitHub Actions run 51710694750](https://github.com/08Fuff10/TMWF-Cloud-Workbench-/actions/runs/51710694750); not an asset or engine test |
 | Metadata checker unit tests | Passed locally (8/8) | Python unittest with synthetic entries; no models opened |
 | Register against GitHub metadata | Passed locally | Direct comparison against the retrieved tree and CLI test with a temporary metadata-only Git index. Native binary contents were not checked. |
-| New visual metadata workflow | Added, result pending | Check Actions for the review branch |
+| New visual metadata workflow | Observed queued on prior commit | [GitHub Actions run 52856515703](https://github.com/08Fuff10/TMWF-Cloud-Workbench-/actions/runs/52856515703); no successful completion confirmed at this review |
+| Project identity and documentation consistency | Locally verified | 11/11 local unit tests passed (8 existing plus 3 identity checks); no engine or gameplay validation |
 | Source visual comparison and reference rights | Pending | No verified reference set or rendered comparisons |
 | Native Workbench import, PC and PS5 presentation | Not run | No licensed running Workbench host available in this review |
 | Gameplay / native compile / multiplayer | Not run | Outside this visual metadata review |

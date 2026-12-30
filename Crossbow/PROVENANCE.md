@@ -1,6 +1,8 @@
-# Reference and asset provenance
+# TMWF Crossbow RapidCycle — reference and asset provenance
 
 Review date: 2026-12-30. Status: unresolved.
+
+RapidCycle is the selected fictional working name. Renaming does not establish rights to existing source assets, product designs or reference imagery. Historical file names are retained as provenance records.
 
 | Reference or source | Current evidence | Review decision |
 | --- | --- | --- |

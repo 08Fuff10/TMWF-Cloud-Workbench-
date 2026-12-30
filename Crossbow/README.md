@@ -1,9 +1,12 @@
-# MEY Interceptor | visual asset review
+# TMWF Crossbow RapidCycle | visual asset review
 
 Status: pre-production visual review, not a playable or release-ready addon.
 
+Project ID: `TMWF_Crossbow_RapidCycle`. RapidCycle is the selected fictional display name. Legacy filenames and Git blob identities are retained for traceability. The working name does not establish licensing clearance or an actual configured Workbench addon.
+
 This directory owns the review records, QA and handoff documentation for the existing visual game assets. The original source files stay at their existing paths to preserve the baseline. The broader TMWF framework is a separate project.
 
+- [Project identity](project.json): public working name, intended platform and validation status.
 - [Asset register](asset-register.json): tracked source inventory and Git blob identities.
 - [Development plan](DEVELOPMENT_PLAN.md): review sequence and acceptance criteria.
 - [Provenance review](PROVENANCE.md): rights and evidence status.

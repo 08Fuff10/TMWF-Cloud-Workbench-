@@ -1,4 +1,4 @@
-name: Crossbow visual metadata review
+name: RapidCycle visual metadata review
 on:
   push:
     branches:

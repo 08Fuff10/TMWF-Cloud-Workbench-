@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "display_name": "TMWF Crossbow RapidCycle",
+  "project_id": "TMWF_Crossbow_RapidCycle",
+  "short_name": "RapidCycle",
+  "target_game": "Arma Reforger",
+  "target_version": "1.9.x",
+  "target_platforms": [
+    "PC",
+    "PS5"
+  ],
+  "stage": "visual-review",
+  "native_validation": "not_run",
+  "reference_rights": "unverified",
+  "release_status": "not_ready"
+}
