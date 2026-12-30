@@ -10,6 +10,7 @@ This directory owns the review records, QA and handoff documentation for the exi
 - [Asset register](asset-register.json): tracked source inventory and Git blob identities.
 - [Development plan](DEVELOPMENT_PLAN.md): review sequence and acceptance criteria.
 - [Provenance review](PROVENANCE.md): rights and evidence status.
+- [Source asset quality review](ASSET_QA.md): file-level inspection results and unresolved visual issues.
 - [Verification record](VERIFICATION.md): completed and pending verification.
 
 Run the metadata-only audit from a clean Git checkout:

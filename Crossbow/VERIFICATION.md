@@ -14,8 +14,9 @@ Baseline: `433ce448413e279bc139e9adcd13d4743f9844f5` (Crossbow).
 | Register against GitHub metadata | Passed locally | Direct comparison against the retrieved tree and CLI test with a temporary metadata-only Git index. Native binary contents were not checked. |
 | New visual metadata workflow | Observed queued on prior commit | [GitHub Actions run 52856515703](https://github.com/08Fuff10/TMWF-Cloud-Workbench-/actions/runs/52856515703); no successful completion confirmed at this review |
 | Project identity and documentation consistency | Locally verified | 11/11 local unit tests passed (8 existing plus 3 identity checks); no engine or gameplay validation |
+| Additional source byte-level inspection | Completed with material findings | [Source asset quality review](ASSET_QA.md); 14/14 identities verified, visual sign-off pending |
 | Source visual comparison and reference rights | Pending | No verified reference set or rendered comparisons |
 | Native Workbench import, PC and PS5 presentation | Not run | No licensed running Workbench host available in this review |
 | Gameplay / native compile / multiplayer | Not run | Outside this visual metadata review |
 
-The recursive tree was reviewed by file metadata; binary model contents were not opened, rendered or modified. The existing project automation was inspected at configuration level. The new CI job performs metadata checks only.
+The initial recursive tree review inspected file metadata only. The subsequent source asset quality review inspected the registered files at the byte and container level; no model was rendered or modified. The existing project automation was inspected at configuration level. The new CI job performs metadata checks only.
