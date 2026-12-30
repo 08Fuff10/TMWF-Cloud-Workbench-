@@ -1,0 +1,34 @@
+name: Crossbow visual metadata review
+on:
+  push:
+    branches:
+      - 'crossbow/visual-review-*'
+    paths:
+      - 'Crossbow/**'
+      - '.github/workflows/crossbow-visual-review.yml'
+      - 'Models/**'
+      - 'material.mtl'
+      - 'material_0.png'
+  pull_request:
+    paths:
+      - 'Crossbow/**'
+      - '.github/workflows/crossbow-visual-review.yml'
+      - 'Models/**'
+      - 'material.mtl'
+      - 'material_0.png'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Verify register against Git index
+        run: python3 Crossbow/tools/audit_assets.py
+      - name: Run metadata checker unit tests
+        run: python3 -m unittest discover -s Crossbow/tests -v

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "433ce448413e279bc139e9adcd13d4743f9844f5",
+  "review_status": "pending",
+  "assets": [
+    {
+      "path": "Models/MEY_Interceptor_LOD0_photo_guided.glb",
+      "git_blob": "adcd3ad1ae34eef3096bdf49331308f0cd30486d",
+      "bytes": 4669340,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "Models/MEY_Interceptor_LOD1.glb",
+      "git_blob": "0598cd804709fd54efa945e6f524eabd7c5388f6",
+      "bytes": 4584864,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "Models/MEY_Interceptor_LOD2.glb",
+      "git_blob": "f3df02891227337df0f0567833349d3b8fcbbef8",
+      "bytes": 4504528,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "Models/TMWF_Interceptor_body_LOD0.obj",
+      "git_blob": "feff63fc6e46219c851bef3eae2bd031572f85ce",
+      "bytes": 151156,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "Models/TMWF_Interceptor_body_LOD1.obj",
+      "git_blob": "afc32e3ec88587c66b3f63307206f7bb1d48ee2f",
+      "bytes": 101186,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "Models/TMWF_Interceptor_body_LOD2.obj",
+      "git_blob": "dcc592fc99421b213be7a96b318cd3ea305feb21",
+      "bytes": 36502,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "Models/TMWF_Interceptor_bolts_LOD0.obj",
+      "git_blob": "c576ecbf30e0130da823fd695715fedd874858f5",
+      "bytes": 5211,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "Models/TMWF_Interceptor_bolts_LOD1.obj",
+      "git_blob": "c576ecbf30e0130da823fd695715fedd874858f5",
+      "bytes": 5211,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "Models/TMWF_Interceptor_bolts_LOD2.obj",
+      "git_blob": "c576ecbf30e0130da823fd695715fedd874858f5",
+      "bytes": 5211,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "Models/TMWF_Interceptor_magazine_LOD0.obj",
+      "git_blob": "5752ede1dcb2c98917305af514335bddb273a454",
+      "bytes": 7011,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "Models/TMWF_Interceptor_magazine_LOD1.obj",
+      "git_blob": "5752ede1dcb2c98917305af514335bddb273a454",
+      "bytes": 7011,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "Models/TMWF_Interceptor_magazine_LOD2.obj",
+      "git_blob": "a2e670c3b4f800f4340b50e5b117e11e7da051ec",
+      "bytes": 6075,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "material.mtl",
+      "git_blob": "7d4f044bca1d7733b1c98d579c7cc04933a0f7a5",
+      "bytes": 198,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    },
+    {
+      "path": "material_0.png",
+      "git_blob": "6967bdb1785d02adf8f4fa4bbcba9a4e75489b3e",
+      "bytes": 1112243,
+      "provenance": "unverified",
+      "visual_review": "not_performed"
+    }
+  ]
+}
