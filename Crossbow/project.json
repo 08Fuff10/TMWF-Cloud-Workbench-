@@ -9,8 +9,10 @@
     "PC",
     "PS5"
   ],
-  "stage": "visual-review",
+  "stage": "independent-art-preproduction",
   "native_validation": "not_run",
   "reference_rights": "unverified",
-  "release_status": "not_ready"
+  "release_status": "not_ready",
+  "brand_status": "working_name_not_trademark_clearance",
+  "asset_status": "no_approved_art_assets"
 }

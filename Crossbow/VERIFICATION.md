@@ -1,23 +1,18 @@
-# TMWF Crossbow RapidCycle — verification record
+# TMWF Crossbow RapidCycle — independent art verification
 
-Baseline: `433ce448413e279bc139e9adcd13d4743f9844f5` (Crossbow).
+Review date: 2026-12-31.
 
-| Check | Result | Evidence |
-| --- | --- | --- |
-| Recursive GitHub tree retrieval | Completed | Tree `3753f9df084b3d52ebf7654e20c87716418474b0`; untruncated |
-| Crossbow versus main comparison | Completed | Crossbow was 2 commits ahead and 7 behind main at review time |
-| Source-file metadata inventory | Completed | 12 models and 2 material/texture files; register records exact blob IDs |
-| Duplicate content metadata | Observed | Some model files at different LOD names share identical blob IDs. This is not a visual or performance assessment. |
-| Material reference text | Observed | Existing material names a tracked PNG |
-| Baseline bootstrap workflow | Passed historically | [GitHub Actions run 51710694750](https://github.com/08Fuff10/TMWF-Cloud-Workbench-/actions/runs/51710694750); not an asset or engine test |
-| Metadata checker unit tests | Passed locally (8/8) | Python unittest with synthetic entries; no models opened |
-| Register against GitHub metadata | Passed locally | Direct comparison against the retrieved tree and CLI test with a temporary metadata-only Git index. Native binary contents were not checked. |
-| New visual metadata workflow | Observed queued on prior commit | [GitHub Actions run 52856515703](https://github.com/08Fuff10/TMWF-Cloud-Workbench-/actions/runs/52856515703); no successful completion confirmed at this review |
-| Project identity and documentation consistency | Locally verified | 11/11 local unit tests passed (8 existing plus 3 identity checks); no engine or gameplay validation |
-| Additional source byte-level inspection | Completed with material findings | [Source asset quality review](ASSET_QA.md); 14/14 identities verified, visual sign-off pending |
-| Visual reference availability | Reviewed (2026-12-31) | [Visual review](VISUAL_REVIEW.md); rights unconfirmed |
-| Source visual comparison and reference rights | Pending | No verified reference set or rendered comparisons |
-| Native Workbench import, PC and PS5 presentation | Not run | No licensed running Workbench host available in this review |
-| Gameplay / native compile / multiplayer | Not run | Outside this visual metadata review |
+| Check | Result |
+| --- | --- |
+| Prior development snapshot | Preserved on separate branch |
+| Unreviewed legacy art | Removed from this branch snapshot |
+| Legacy mod-specific export automation | Removed from this branch snapshot |
+| Project identity | Retained |
+| Approved art register | Empty |
+| Metadata and legal-evidence checks | 10/10 local tests and local Git-index audit passed; remote CI pending |
+| Trademark / design clearance | Not established |
+| Original game artwork | Not created |
+| Native Workbench and PC/PS5 checks | Not run |
+| Release readiness | Not ready |
 
-The initial recursive tree review inspected file metadata only. The subsequent source asset quality review inspected the registered files at the byte and container level; no model was rendered or modified. The existing project automation was inspected at configuration level. The new CI job performs metadata checks only.
+This is a scoped project snapshot. Other TMWF components, historical commits, previous branches and any forks or existing releases are outside this review and remain unaffected. Removing files from the current snapshot does not purge Git history or establish legal clearance.

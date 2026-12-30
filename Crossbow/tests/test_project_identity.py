@@ -24,6 +24,8 @@ class ProjectIdentityTests(unittest.TestCase):
         self.assertEqual(self.project["native_validation"], "not_run")
         self.assertEqual(self.project["reference_rights"], "unverified")
         self.assertEqual(self.project["release_status"], "not_ready")
+        self.assertEqual(self.project["brand_status"], "working_name_not_trademark_clearance")
+        self.assertEqual(self.project["asset_status"], "no_approved_art_assets")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
-name: RapidCycle visual metadata review
+name: RapidCycle independent art review
 on:
   push:
     branches:
-      - 'crossbow/visual-review-*'
+      - 'rapidcycle/independent-art'
     paths:
       - 'Crossbow/**'
       - '.github/workflows/crossbow-visual-review.yml'

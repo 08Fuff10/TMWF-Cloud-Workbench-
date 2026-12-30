@@ -1,24 +1,20 @@
-# TMWF Crossbow RapidCycle | visual asset review
+# TMWF Crossbow RapidCycle
 
-Status: pre-production visual review, not a playable or release-ready addon.
+Independent fictional game prop project for Arma Reforger 1.9.x; intended platforms PC and PS5. Project ID: `TMWF_Crossbow_RapidCycle`.
 
-Project ID: `TMWF_Crossbow_RapidCycle`. RapidCycle is the selected fictional display name. Legacy filenames and Git blob identities are retained for traceability. The working name does not establish licensing clearance or an actual configured Workbench addon.
+RapidCycle is the selected working brand name. It has not been cleared or registered as a trademark through this project. The independent art branch starts with no approved model, texture or image files. No native addon or playable version is claimed.
 
-This directory owns the review records, QA and handoff documentation for the existing visual game assets. The original source files stay at their existing paths to preserve the baseline. The broader TMWF framework is a separate project.
+- [Development plan](DEVELOPMENT_PLAN.md)
+- [Visual art direction](VISUAL_REVIEW.md)
+- [Asset provenance](PROVENANCE.md)
+- [Asset register](asset-register.json)
+- [Verification record](VERIFICATION.md)
 
-- [Project identity](project.json): public working name, intended platform and validation status.
-- [Asset register](asset-register.json): tracked source inventory and Git blob identities.
-- [Development plan](DEVELOPMENT_PLAN.md): review sequence and acceptance criteria.
-- [Visual reference review](VISUAL_REVIEW.md): presentation criteria and review status.
-- [Provenance review](PROVENANCE.md): rights and evidence status.
-- [Source asset quality review](ASSET_QA.md): file-level inspection results and unresolved visual issues.
-- [Verification record](VERIFICATION.md): completed and pending verification.
-
-Run the metadata-only audit from a clean Git checkout:
+Run the read-only project checks:
 
 ```sh
 python3 Crossbow/tools/audit_assets.py
 python3 -m unittest discover -s Crossbow/tests -v
 ```
 
-The audit checks tracked paths and source identities against the reviewed baseline. It does not open or convert models, check visual fidelity, certify rights, compile an addon or test engine compatibility. See the repository's [legal policy](../LEGAL.md).
+These checks validate repository housekeeping and asset evidence fields. They do not determine legal rights or engine compatibility.

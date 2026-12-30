@@ -1,100 +1,62 @@
 #!/usr/bin/env python3
-"""Verify the visual asset register against tracked file metadata only."""
-import argparse
+"""Read-only asset register and repository snapshot checks."""
 import json
 from pathlib import Path
-import re
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-ROOT_MATERIALS = {"material.mtl", "material_0.png"}
-SHA = re.compile(r"[0-9a-f]{40}")
+PREFIX = "Crossbow/Art/"
+LEGACY = {"material.mtl", "material_0.png", ".github/workflows/blender-export.yml",
+          "mechanism_reference.py", "Tools/check_fbx_exports.py",
+          "Tools/convert_obj_to_fbx_blender.py", "Tools/prepare_enfusion_fbx.py"}
 
 
-def in_scope(path):
-    return path.startswith("Models/") or path in ROOT_MATERIALS
-
-
-def check_register(register, tracked):
-    errors = []
-    if not isinstance(register, dict) or register.get("schema_version") != 1:
+def review(register, paths):
+    if not isinstance(register, dict) or register.get("schema_version") != 2:
         return ["unsupported register schema"]
-    if register.get("review_status") != "pending":
-        errors.append("review status must accurately remain pending in this register")
-    baseline = register.get("baseline_commit")
-    if not isinstance(baseline, str) or not SHA.fullmatch(baseline):
-        errors.append("invalid baseline commit")
-    assets = register.get("assets")
-    if not isinstance(assets, list) or not assets:
-        return errors + ["asset register must contain entries"]
+    if register.get("scope") != PREFIX or not isinstance(register.get("assets"), list):
+        return ["invalid art register scope or entries"]
+    errors = []
+    actual = {p for p in paths if p.startswith(PREFIX)}
     seen = set()
-    for entry in assets:
+    for entry in register["assets"]:
         if not isinstance(entry, dict):
             errors.append("invalid asset entry")
             continue
         path = entry.get("path")
-        if not isinstance(path, str) or not in_scope(path) or ".." in path.split("/"):
-            errors.append("invalid asset path")
+        if not isinstance(path, str) or not path.startswith(PREFIX) or ".." in path.split("/"):
+            errors.append("asset path outside scope")
             continue
         if path in seen:
-            errors.append(f"duplicate entry: {path}")
+            errors.append("duplicate asset entry")
         seen.add(path)
-        blob = entry.get("git_blob")
-        if not isinstance(blob, str) or not SHA.fullmatch(blob):
-            errors.append(f"invalid Git identity: {path}")
-        elif tracked.get(path) != blob:
-            errors.append(f"tracked identity missing or changed: {path}")
-        size = entry.get("bytes")
-        if type(size) is not int or size <= 0:
-            errors.append(f"invalid recorded size: {path}")
-        if entry.get("provenance") != "unverified":
-            errors.append(f"unverified provenance must be recorded explicitly: {path}")
-        if entry.get("visual_review") != "not_performed":
-            errors.append(f"visual review evidence is not established: {path}")
-    for path in sorted(p for p in tracked if in_scope(p) and p not in seen):
-        errors.append(f"missing register entry: {path}")
+        fields = ("creator", "origin", "creation_date", "permitted_use", "evidence_id",
+                  "reviewer", "review_date")
+        if any(not isinstance(entry.get(k), str) or not entry[k].strip() for k in fields):
+            errors.append(f"incomplete provenance record: {path}")
+        if entry.get("rights_review") != "approved":
+            errors.append(f"rights review missing: {path}")
+    if actual != seen:
+        errors.append("tracked art and registered art differ")
+    if any(p.startswith("Models/") or p in LEGACY for p in paths):
+        errors.append("legacy project content remains in snapshot")
     return errors
 
 
-def tracked_blobs(root):
-    data = subprocess.check_output(
-        ["git", "-C", str(root), "ls-files", "--stage", "-z"]
-    )
-    result = {}
-    for item in data.split(b"\0"):
-        if not item:
-            continue
-        metadata, raw_path = item.split(b"\t", 1)
-        mode, sha, stage = metadata.decode("ascii").split()
-        path = raw_path.decode("utf-8")
-        if not in_scope(path):
-            continue
-        if stage != "0" or mode not in {"100644", "100755"}:
-            raise ValueError(f"unmerged or non-regular asset entry: {path}")
-        result[path] = sha
-    return result
-
-
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", nargs="?", type=Path, default=ROOT)
-    args = parser.parse_args()
-    root = args.root.resolve()
     try:
-        register = json.loads((root / "Crossbow/asset-register.json").read_text(encoding="utf-8"))
-        errors = check_register(register, tracked_blobs(root))
-    except (OSError, ValueError, UnicodeError, subprocess.CalledProcessError) as exc:
-        print(f"Metadata audit failed: {exc}", file=sys.stderr)
+        reg = json.loads((ROOT / "Crossbow/asset-register.json").read_text(encoding="utf-8"))
+        raw = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"])
+        paths = {p.decode("utf-8") for p in raw.split(b"\0") if p}
+        errors = review(reg, paths)
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        print(str(exc), file=sys.stderr)
         return 2
-    print(json.dumps({
-        "result": "FAIL" if errors else "PASS",
-        "scope": "tracked metadata only",
-        "visual_review": "NOT RUN",
-        "native_workbench_test": "NOT RUN",
-        "errors": errors,
-    }, indent=2))
-    return 1 if errors else 0
+    print(json.dumps({"result": "FAIL" if errors else "PASS",
+                      "registered_art": len(reg["assets"]), "errors": errors,
+                      "legal_clearance": "NOT CERTIFIED", "native_validation": "NOT RUN"}, indent=2))
+    return bool(errors)
 
 
 if __name__ == "__main__":

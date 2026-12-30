@@ -1,17 +1,9 @@
-# TMWF Crossbow RapidCycle — reference and asset provenance
+# TMWF Crossbow RapidCycle — asset provenance
 
-Review date: 2026-12-31. Status: unresolved.
+Review date: 2026-12-31.
 
-RapidCycle is the selected fictional working name. Renaming does not establish rights to existing source assets, product designs or reference imagery. Historical file names are retained as provenance records.
+This branch is intentionally starting without inherited art files. The approved asset register is empty. The publicly visible project does not claim that existing rights or the selected name have been comprehensively cleared.
 
-| Reference or source | Current evidence | Review decision |
-| --- | --- | --- |
-| Existing tracked GLB and OBJ models | File names, byte counts and Git blob identities observed in GitHub | Source authorship and visual quality remain unverified |
-| Root material and PNG | Material text references `material_0.png`; file is tracked | Original image source and redistribution rights remain unverified |
-| Owner-provided photographs | The project history indicates photographs were supplied; no matching, reviewed source permissions are recorded in this branch | Review rights and identity before use |
-| External visual reference material | Public exterior reference availability was reviewed. See [visual review](VISUAL_REVIEW.md). Written permission remains unverified. | No external image, artwork, geometry or technical data added |
-| Third-party game mods | Reference availability was previously noted | No third-party mod assets reused |
+For each future art contribution, record creator or rights holder, origin, creation date, permitted uses, evidence ID, reviewer and review date. Keep required notices and attribution if any authorized third-party material is used. Private correspondence and detailed evidence can be maintained separately. Owning a physical object does not establish permission to reuse imagery or design assets.
 
-Maintain source evidence and permission records separately from public project documentation. Keep any required attribution and applicable license notices with authorized third-party material. Consult the repository legal checklist. This record is neither permission nor legal certification.
-
-The `unverified` status in the asset register is intentional. A successful metadata check does not change it.
+Do not release the project until the relevant asset permissions, brand clearance, design review, and game distribution conditions have been checked. The prior snapshot and historical commits remain available and were not cleared by this work.
