@@ -15,7 +15,7 @@ Baseline: `433ce448413e279bc139e9adcd13d4743f9844f5` (Crossbow).
 | New visual metadata workflow | Observed queued on prior commit | [GitHub Actions run 52856515703](https://github.com/08Fuff10/TMWF-Cloud-Workbench-/actions/runs/52856515703); no successful completion confirmed at this review |
 | Project identity and documentation consistency | Locally verified | 11/11 local unit tests passed (8 existing plus 3 identity checks); no engine or gameplay validation |
 | Additional source byte-level inspection | Completed with material findings | [Source asset quality review](ASSET_QA.md); 14/14 identities verified, visual sign-off pending |
-| Manufacturer source and publisher verification | Completed (2026-12-31) | [Manufacturer reference review](MANUFACTURER_REFERENCE.md); reference availability and contact verified, rights unconfirmed |
+| Visual reference availability | Reviewed (2026-12-31) | [Visual review](VISUAL_REVIEW.md); rights unconfirmed |
 | Source visual comparison and reference rights | Pending | No verified reference set or rendered comparisons |
 | Native Workbench import, PC and PS5 presentation | Not run | No licensed running Workbench host available in this review |
 | Gameplay / native compile / multiplayer | Not run | Outside this visual metadata review |
